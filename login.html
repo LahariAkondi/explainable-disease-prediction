@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HealthScan — Sign In</title>
+<link rel="stylesheet" href="css/style.css" />
+<script>
+  // Redirect immediately if already signed in, before the page paints.
+  (function () {
+    try {
+      if (localStorage.getItem('healthscan_session')) {
+        window.location.replace('index.html');
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">🩺</span>
+      <span class="brand-name">HealthScan</span>
+    </div>
+    <p class="tagline">Preliminary health assessment from your test results</p>
+  </div>
+</header>
+
+<main class="container login-main">
+  <section class="card login-card">
+    <h2>Sign In</h2>
+    <p class="hint">Sign in to record and review patient assessments.</p>
+
+    <form id="login-form" novalidate>
+      <div class="field">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" autocomplete="username" required autofocus />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" required />
+      </div>
+      <p class="error-msg hidden" id="login-error">Invalid username or password.</p>
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">Sign In</button>
+      </div>
+    </form>
+
+    <p class="hint login-hint">Demo access: <code>admin</code> or <code>lahari</code>, password <code>admin123</code></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>HealthScan — a client-side screening tool. No data leaves your browser.</p>
+  </div>
+</footer>
+
+<script src="js/auth.js"></script>
+<script>
+  (function () {
+    const form = document.getElementById('login-form');
+    const errorEl = document.getElementById('login-error');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      if (HealthAuth.login(username, password)) {
+        window.location.href = 'index.html';
+      } else {
+        errorEl.classList.remove('hidden');
+      }
+    });
+  })();
+</script>
+</body>
+</html>

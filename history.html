@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HealthScan — Prediction History</title>
+<link rel="stylesheet" href="css/style.css" />
+<script>
+  // Guard this page before it paints: bounce straight to login if not signed in.
+  (function () {
+    try {
+      if (!localStorage.getItem('healthscan_session')) {
+        window.location.replace('login.html');
+      }
+    } catch (e) {
+      window.location.replace('login.html');
+    }
+  })();
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="header-top">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🩺</span>
+        <span class="brand-name">HealthScan</span>
+      </div>
+      <nav class="user-bar" id="user-bar"></nav>
+    </div>
+    <p class="tagline">Past patient assessments recorded on this device</p>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="disclaimer" role="alert">
+    History is stored locally in this browser only (no server/database). Clearing browser data,
+    or opening the site in a different browser or device, will not show these records.
+  </div>
+
+  <div class="history-toolbar">
+    <h2 class="history-title">Prediction History</h2>
+    <button type="button" class="btn btn-ghost btn-sm" id="clear-history">Clear All History</button>
+  </div>
+
+  <p id="history-empty" class="hint hidden">
+    No past assessments yet. Records will appear here after you analyze results on the
+    <a href="index.html">assessment page</a>.
+  </p>
+
+  <div id="history-list" class="history-list"></div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>HealthScan — a client-side screening tool. No data leaves your browser.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="js/util.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/history.js"></script>
+</body>
+</html>
