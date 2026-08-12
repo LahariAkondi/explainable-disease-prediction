@@ -36,9 +36,12 @@
 <main class="container">
 
   <div class="disclaimer" role="alert">
-    History is stored locally in this browser only (no server/database). Clearing browser data,
-    or opening the site in a different browser or device, will not show these records.
+    History is read from and written to a JSON file you connect below, directly on your device —
+    no server or database is involved. Reconnect the same file on another browser/device to see the
+    same records there too.
   </div>
+
+  <div id="file-status"></div>
 
   <div class="history-toolbar">
     <h2 class="history-title">Prediction History</h2>
@@ -63,6 +66,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="js/util.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/filestore.js"></script>
+<script src="js/file-ui.js"></script>
 <script src="js/storage.js"></script>
 <script src="js/pdf.js"></script>
 <script src="js/rules.js"></script>

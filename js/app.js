@@ -9,7 +9,10 @@
   const findingsListEl = document.getElementById('findings-list');
   const downloadBtn = document.getElementById('download-pdf');
   const newAssessmentBtn = document.getElementById('new-assessment');
+  const saveStatusEl = document.getElementById('save-status');
   const esc = HealthUtil.escapeHtml;
+
+  HealthFileUI.render('file-status');
 
   const SEVERITY_LABEL = { high: 'High Concern', moderate: 'Moderate Concern', info: 'For Your Information', ok: 'Normal' };
 
@@ -82,7 +85,7 @@
     `).join('');
   }
 
-  form.addEventListener('submit', function (e) {
+  form.addEventListener('submit', async function (e) {
     e.preventDefault();
     if (!form.checkValidity()) {
       form.reportValidity();
@@ -95,10 +98,19 @@
     lastPatient = patient;
     lastFindings = findings;
 
-    HealthStorage.addEntry(patient, findings, session.username);
-
     renderSummary(patient);
     renderFindings(findings);
+
+    saveStatusEl.textContent = '';
+    saveStatusEl.className = 'hint save-status';
+    try {
+      await HealthStorage.addEntry(patient, findings, session.username);
+      saveStatusEl.textContent = '✅ Saved to history.';
+      saveStatusEl.classList.add('save-status-ok');
+    } catch (err) {
+      saveStatusEl.textContent = '⚠ Not saved — connect a history file above to keep this record.';
+      saveStatusEl.classList.add('save-status-warn');
+    }
 
     resultsSection.classList.remove('hidden');
     resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });

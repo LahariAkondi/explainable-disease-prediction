@@ -43,11 +43,21 @@
     `).join('');
   }
 
-  function render() {
-    const entries = HealthStorage.getAll();
+  async function render() {
+    let entries;
+    try {
+      entries = await HealthStorage.getAll();
+    } catch (err) {
+      listEl.innerHTML = '';
+      emptyEl.textContent = 'Connect a history file above to view your records.';
+      emptyEl.classList.remove('hidden');
+      clearBtn.disabled = true;
+      return;
+    }
 
     if (!entries.length) {
       listEl.innerHTML = '';
+      emptyEl.textContent = 'No past assessments yet in this file. Records will appear here after you analyze results on the assessment page.';
       emptyEl.classList.remove('hidden');
       clearBtn.disabled = true;
       return;
@@ -90,31 +100,33 @@
     });
 
     listEl.querySelectorAll('.download-entry').forEach(btn => {
-      btn.addEventListener('click', function () {
+      btn.addEventListener('click', async function () {
         const id = btn.closest('.history-entry').dataset.id;
-        const entry = HealthStorage.getById(id);
+        const entry = await HealthStorage.getById(id);
         if (entry) HealthPDF.generate(entry.patient, entry.findings);
       });
     });
 
     listEl.querySelectorAll('.delete-entry').forEach(btn => {
-      btn.addEventListener('click', function () {
+      btn.addEventListener('click', async function () {
         const id = btn.closest('.history-entry').dataset.id;
         if (confirm('Delete this record from history?')) {
-          HealthStorage.removeEntry(id);
+          await HealthStorage.removeEntry(id);
           render();
         }
       });
     });
   }
 
-  clearBtn.addEventListener('click', function () {
-    if (!HealthStorage.getAll().length) return;
+  clearBtn.addEventListener('click', async function () {
+    const entries = await HealthStorage.getAll().catch(() => []);
+    if (!entries.length) return;
     if (confirm('Clear all prediction history? This cannot be undone.')) {
-      HealthStorage.clearAll();
+      await HealthStorage.clearAll();
       render();
     }
   });
 
+  HealthFileUI.render('file-status', { onChange: render });
   render();
 })();

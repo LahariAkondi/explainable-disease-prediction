@@ -1,0 +1,260 @@
+[
+  {
+    "id": "1786560546525-0-3b08ut",
+    "date": "2026-08-11T18:49:06.525Z",
+    "recordedBy": "admin",
+    "patient": {
+      "name": "Ramesh Kumar",
+      "age": 58,
+      "gender": "male",
+      "height": 170,
+      "weight": 82,
+      "systolic": 150,
+      "diastolic": 95,
+      "fastingGlucose": 140,
+      "hba1c": 7.2,
+      "hemoglobin": 14,
+      "tsh": 2.1,
+      "totalCholesterol": 210,
+      "hdl": 38,
+      "ldl": 150,
+      "triglycerides": 210,
+      "sgot": 30,
+      "sgpt": 28,
+      "bilirubin": 0.8,
+      "urineGlucose": null,
+      "urineProtein": null,
+      "urineBlood": null,
+      "urineLeukocytes": null,
+      "urineNitrites": null,
+      "urinePusCells": null
+    },
+    "findings": [
+      {
+        "id": "diabetes",
+        "name": "Diabetes Mellitus (likely)",
+        "severity": "high",
+        "explanation": "Based on fasting glucose 140 mg/dL (≥126 mg/dL) and HbA1c 7.2% (≥6.5%), your blood sugar levels are in the diabetic range.",
+        "recommendations": [
+          "Consult a physician/endocrinologist for confirmatory testing and a treatment plan.",
+          "Reduce intake of refined sugar and processed carbohydrates.",
+          "Engage in at least 30 minutes of moderate physical activity most days.",
+          "Monitor blood glucose regularly and get periodic HbA1c checks."
+        ]
+      },
+      {
+        "id": "hypertension",
+        "name": "Hypertension (Stage 2)",
+        "severity": "high",
+        "explanation": "Blood pressure reading of 150/95 mmHg is above the normal range (<120/80 mmHg).",
+        "recommendations": [
+          "Reduce salt/sodium intake and limit processed foods.",
+          "Monitor blood pressure regularly at home.",
+          "Maintain a healthy weight and exercise regularly.",
+          "Limit alcohol and avoid smoking.",
+          "Consult a physician promptly — Stage 2 hypertension may need medication."
+        ]
+      },
+      {
+        "id": "dyslipidemia",
+        "name": "Dyslipidemia (abnormal cholesterol/lipid profile)",
+        "severity": "moderate",
+        "explanation": "Lipid panel shows: total cholesterol 210 mg/dL (borderline, 200–239); LDL 150 mg/dL (borderline, 130–159); triglycerides 210 mg/dL (high, ≥200); HDL 38 mg/dL (low, <40). This pattern is associated with increased cardiovascular risk.",
+        "recommendations": [
+          "Reduce saturated fat, trans fat, and fried food intake.",
+          "Increase fiber intake (fruits, vegetables, whole grains).",
+          "Exercise regularly to raise HDL and lower triglycerides.",
+          "Consult a physician regarding statin therapy if levels remain high."
+        ]
+      },
+      {
+        "id": "overweight",
+        "name": "Overweight",
+        "severity": "info",
+        "explanation": "BMI is 28.4 kg/m² (25–29.9), which is above the healthy range.",
+        "recommendations": [
+          "Increase physical activity.",
+          "Moderate portion sizes and reduce processed food intake."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1786560546526-1-o7qir6",
+    "date": "2026-08-08T18:49:06.526Z",
+    "recordedBy": "lahari",
+    "patient": {
+      "name": "Priya Sharma",
+      "age": 34,
+      "gender": "female",
+      "height": 160,
+      "weight": 58,
+      "systolic": 118,
+      "diastolic": 76,
+      "fastingGlucose": 92,
+      "hba1c": 5.4,
+      "hemoglobin": 12.8,
+      "tsh": 2.8,
+      "totalCholesterol": 212,
+      "hdl": 48,
+      "ldl": 142,
+      "triglycerides": 160,
+      "sgot": 22,
+      "sgpt": 24,
+      "bilirubin": 0.6,
+      "urineGlucose": null,
+      "urineProtein": null,
+      "urineBlood": null,
+      "urineLeukocytes": null,
+      "urineNitrites": null,
+      "urinePusCells": null
+    },
+    "findings": [
+      {
+        "id": "dyslipidemia",
+        "name": "Dyslipidemia (abnormal cholesterol/lipid profile)",
+        "severity": "info",
+        "explanation": "Lipid panel shows: total cholesterol 212 mg/dL (borderline, 200–239); LDL 142 mg/dL (borderline, 130–159); triglycerides 160 mg/dL (borderline, 150–199); HDL 48 mg/dL (low, <50). This pattern is associated with increased cardiovascular risk.",
+        "recommendations": [
+          "Reduce saturated fat, trans fat, and fried food intake.",
+          "Increase fiber intake (fruits, vegetables, whole grains).",
+          "Exercise regularly to raise HDL and lower triglycerides.",
+          "Consult a physician regarding statin therapy if levels remain high."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1786560546526-2-663s5g",
+    "date": "2026-08-03T18:49:06.526Z",
+    "recordedBy": "admin",
+    "patient": {
+      "name": "Arjun Mehta",
+      "age": 25,
+      "gender": "male",
+      "height": 175,
+      "weight": 70,
+      "systolic": 114,
+      "diastolic": 74,
+      "fastingGlucose": 88,
+      "hba1c": 5.1,
+      "hemoglobin": 15.2,
+      "tsh": 1.8,
+      "totalCholesterol": 170,
+      "hdl": 52,
+      "ldl": 100,
+      "triglycerides": 110,
+      "sgot": 20,
+      "sgpt": 22,
+      "bilirubin": 0.5,
+      "urineGlucose": null,
+      "urineProtein": null,
+      "urineBlood": null,
+      "urineLeukocytes": null,
+      "urineNitrites": null,
+      "urinePusCells": null
+    },
+    "findings": [
+      {
+        "id": "normal",
+        "name": "No abnormalities detected",
+        "severity": "ok",
+        "explanation": "Based on the values provided, all parameters fall within typical reference ranges.",
+        "recommendations": [
+          "Maintain a balanced diet and regular physical activity.",
+          "Continue routine health check-ups.",
+          "Provide more test results for a more complete screening."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1786560546526-3-sp5oge",
+    "date": "2026-07-28T18:49:06.526Z",
+    "recordedBy": "lahari",
+    "patient": {
+      "name": "Sunita Devi",
+      "age": 45,
+      "gender": "female",
+      "height": 155,
+      "weight": 60,
+      "systolic": 122,
+      "diastolic": 80,
+      "fastingGlucose": 98,
+      "hba1c": 5.6,
+      "hemoglobin": 9.4,
+      "tsh": 12.5,
+      "totalCholesterol": 190,
+      "hdl": 46,
+      "ldl": 110,
+      "triglycerides": 130,
+      "sgot": 26,
+      "sgpt": 24,
+      "bilirubin": 0.7,
+      "urineGlucose": null,
+      "urineProtein": null,
+      "urineBlood": null,
+      "urineLeukocytes": null,
+      "urineNitrites": null,
+      "urinePusCells": null
+    },
+    "findings": [
+      {
+        "id": "hypothyroid",
+        "name": "Hypothyroidism (likely)",
+        "severity": "high",
+        "explanation": "TSH is 12.5 mIU/L, above the normal range (0.4–4.0 mIU/L), suggesting an underactive thyroid.",
+        "recommendations": [
+          "Consult a physician/endocrinologist for confirmatory tests (free T4) and treatment.",
+          "Report symptoms like fatigue, weight gain, or cold intolerance to your doctor."
+        ]
+      },
+      {
+        "id": "hypertension",
+        "name": "Hypertension (Stage 1)",
+        "severity": "moderate",
+        "explanation": "Blood pressure reading of 122/80 mmHg is above the normal range (<120/80 mmHg).",
+        "recommendations": [
+          "Reduce salt/sodium intake and limit processed foods.",
+          "Monitor blood pressure regularly at home.",
+          "Maintain a healthy weight and exercise regularly.",
+          "Limit alcohol and avoid smoking.",
+          "Recheck BP periodically and consult a doctor if it stays elevated."
+        ]
+      },
+      {
+        "id": "anemia",
+        "name": "Anemia",
+        "severity": "moderate",
+        "explanation": "Hemoglobin is 9.4 g/dL, below the normal threshold of 12 g/dL for women.",
+        "recommendations": [
+          "Increase iron-rich foods (leafy greens, legumes, red meat, fortified cereals).",
+          "Pair iron-rich foods with vitamin C to improve absorption.",
+          "Consult a physician for further tests (iron studies, B12, folate) if levels persist."
+        ]
+      },
+      {
+        "id": "overweight",
+        "name": "Overweight",
+        "severity": "info",
+        "explanation": "BMI is 25 kg/m² (25–29.9), which is above the healthy range.",
+        "recommendations": [
+          "Increase physical activity.",
+          "Moderate portion sizes and reduce processed food intake."
+        ]
+      },
+      {
+        "id": "dyslipidemia",
+        "name": "Dyslipidemia (abnormal cholesterol/lipid profile)",
+        "severity": "info",
+        "explanation": "Lipid panel shows: HDL 46 mg/dL (low, <50). This pattern is associated with increased cardiovascular risk.",
+        "recommendations": [
+          "Reduce saturated fat, trans fat, and fried food intake.",
+          "Increase fiber intake (fruits, vegetables, whole grains).",
+          "Exercise regularly to raise HDL and lower triglycerides.",
+          "Consult a physician regarding statin therapy if levels remain high."
+        ]
+      }
+    ]
+  }
+]
