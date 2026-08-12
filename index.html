@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HealthScan — Preliminary Health Assessment</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">🩺</span>
+      <span class="brand-name">HealthScan</span>
+    </div>
+    <p class="tagline">Preliminary health assessment from your test results</p>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="disclaimer" role="alert">
+    <strong>Not a medical diagnosis.</strong> HealthScan is an educational screening tool that flags patterns
+    based on common reference ranges. It cannot replace a qualified doctor. Always consult a licensed
+    physician for diagnosis and treatment.
+  </div>
+
+  <!-- ===================== FORM ===================== -->
+  <form id="health-form" novalidate>
+
+    <section class="card">
+      <h2>Patient Details</h2>
+      <div class="grid grid-3">
+        <div class="field">
+          <label for="name">Full Name <span class="req">*</span></label>
+          <input type="text" id="name" name="name" required autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="age">Age (years) <span class="req">*</span></label>
+          <input type="number" id="age" name="age" min="0" max="120" required />
+        </div>
+        <div class="field">
+          <label for="gender">Gender <span class="req">*</span></label>
+          <select id="gender" name="gender" required>
+            <option value="" disabled selected>Select</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Vitals</h2>
+      <p class="hint">Optional — leave blank if unavailable.</p>
+      <div class="grid grid-4">
+        <div class="field">
+          <label for="height">Height (cm)</label>
+          <input type="number" step="0.1" id="height" name="height" />
+        </div>
+        <div class="field">
+          <label for="weight">Weight (kg)</label>
+          <input type="number" step="0.1" id="weight" name="weight" />
+        </div>
+        <div class="field">
+          <label for="systolic">BP — Systolic (mmHg)</label>
+          <input type="number" id="systolic" name="systolic" />
+        </div>
+        <div class="field">
+          <label for="diastolic">BP — Diastolic (mmHg)</label>
+          <input type="number" id="diastolic" name="diastolic" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Blood Tests</h2>
+      <p class="hint">Optional — fill in whatever results you have.</p>
+      <div class="grid grid-4">
+        <div class="field">
+          <label for="fastingGlucose">Fasting Blood Glucose (mg/dL)</label>
+          <input type="number" step="0.1" id="fastingGlucose" name="fastingGlucose" />
+        </div>
+        <div class="field">
+          <label for="hba1c">HbA1c (%)</label>
+          <input type="number" step="0.1" id="hba1c" name="hba1c" />
+        </div>
+        <div class="field">
+          <label for="hemoglobin">Hemoglobin (g/dL)</label>
+          <input type="number" step="0.1" id="hemoglobin" name="hemoglobin" />
+        </div>
+        <div class="field">
+          <label for="tsh">TSH (mIU/L)</label>
+          <input type="number" step="0.01" id="tsh" name="tsh" />
+        </div>
+        <div class="field">
+          <label for="totalCholesterol">Total Cholesterol (mg/dL)</label>
+          <input type="number" step="0.1" id="totalCholesterol" name="totalCholesterol" />
+        </div>
+        <div class="field">
+          <label for="hdl">HDL Cholesterol (mg/dL)</label>
+          <input type="number" step="0.1" id="hdl" name="hdl" />
+        </div>
+        <div class="field">
+          <label for="ldl">LDL Cholesterol (mg/dL)</label>
+          <input type="number" step="0.1" id="ldl" name="ldl" />
+        </div>
+        <div class="field">
+          <label for="triglycerides">Triglycerides (mg/dL)</label>
+          <input type="number" step="0.1" id="triglycerides" name="triglycerides" />
+        </div>
+        <div class="field">
+          <label for="sgot">SGOT / AST (U/L)</label>
+          <input type="number" step="0.1" id="sgot" name="sgot" />
+        </div>
+        <div class="field">
+          <label for="sgpt">SGPT / ALT (U/L)</label>
+          <input type="number" step="0.1" id="sgpt" name="sgpt" />
+        </div>
+        <div class="field">
+          <label for="bilirubin">Total Bilirubin (mg/dL)</label>
+          <input type="number" step="0.01" id="bilirubin" name="bilirubin" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Urine Test</h2>
+      <p class="hint">Optional — select results if a urinalysis was done.</p>
+      <div class="grid grid-4">
+        <div class="field">
+          <label for="urineGlucose">Urine Glucose</label>
+          <select id="urineGlucose" name="urineGlucose">
+            <option value="">Not tested</option>
+            <option value="negative">Negative</option>
+            <option value="trace">Trace</option>
+            <option value="positive">Positive (+/++/+++)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="urineProtein">Urine Protein</label>
+          <select id="urineProtein" name="urineProtein">
+            <option value="">Not tested</option>
+            <option value="negative">Negative</option>
+            <option value="trace">Trace</option>
+            <option value="positive">Positive (+/++/+++)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="urineBlood">Urine Blood</label>
+          <select id="urineBlood" name="urineBlood">
+            <option value="">Not tested</option>
+            <option value="negative">Negative</option>
+            <option value="positive">Positive</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="urineLeukocytes">Urine Leukocytes</label>
+          <select id="urineLeukocytes" name="urineLeukocytes">
+            <option value="">Not tested</option>
+            <option value="negative">Negative</option>
+            <option value="positive">Positive</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="urineNitrites">Urine Nitrites</label>
+          <select id="urineNitrites" name="urineNitrites">
+            <option value="">Not tested</option>
+            <option value="negative">Negative</option>
+            <option value="positive">Positive</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="urinePusCells">Urine Pus Cells (per HPF)</label>
+          <input type="number" step="1" id="urinePusCells" name="urinePusCells" placeholder="e.g. 3" />
+        </div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-primary">Analyze Results</button>
+      <button type="reset" class="btn btn-ghost" id="reset-btn">Reset Form</button>
+    </div>
+  </form>
+
+  <!-- ===================== RESULTS ===================== -->
+  <section id="results" class="card results hidden" aria-live="polite">
+    <div class="results-header">
+      <h2>Assessment Report</h2>
+      <div class="actions results-actions">
+        <button type="button" class="btn btn-primary" id="download-pdf">⬇ Download PDF</button>
+        <button type="button" class="btn btn-ghost" id="new-assessment">Start New</button>
+      </div>
+    </div>
+
+    <div id="patient-summary" class="patient-summary"></div>
+    <div id="findings-list" class="findings-list"></div>
+
+    <div class="disclaimer disclaimer-footer">
+      This report is generated automatically from reference-range pattern matching and is intended for
+      educational/screening purposes only. It is <strong>not a medical diagnosis</strong>. Please consult a
+      licensed physician for proper evaluation and treatment.
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>HealthScan — a client-side screening tool. No data leaves your browser.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
