@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: healthscan-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    # Trained models are gitignored, so train them (on synthetic data) at build time.
+    buildCommand: pip install -r requirements.txt && python -m app.ml.train
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.3

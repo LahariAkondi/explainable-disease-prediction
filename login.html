@@ -9,7 +9,7 @@
   // Redirect immediately if already signed in, before the page paints.
   (function () {
     try {
-      if (localStorage.getItem('healthscan_session')) {
+      if (sessionStorage.getItem('healthscan_session')) {
         window.location.replace('index.html');
       }
     } catch (e) {}
@@ -21,10 +21,9 @@
 <header class="site-header">
   <div class="container header-inner">
     <div class="brand">
-      <span class="brand-icon" aria-hidden="true">🩺</span>
       <span class="brand-name">HealthScan</span>
     </div>
-    <p class="tagline">Preliminary health assessment from your test results</p>
+    <p class="tagline">Explainable health screening, powered by real machine learning</p>
   </div>
 </header>
 

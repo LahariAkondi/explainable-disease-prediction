@@ -2,6 +2,8 @@
  * HealthAuth — simple client-side login gate.
  * There is no backend, so this is not real security — it just keeps casual
  * visitors off the tool and lets each recorded assessment be tagged with a user.
+ * The session lives in sessionStorage (not localStorage), so it's cleared
+ * whenever the browser/tab is closed and login is required again next time.
  */
 (function () {
   const USERS = [
@@ -20,13 +22,13 @@
       role: match.role,
       loginAt: new Date().toISOString()
     };
-    localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
     return true;
   }
 
   function getSession() {
     try {
-      const raw = localStorage.getItem(SESSION_KEY);
+      const raw = sessionStorage.getItem(SESSION_KEY);
       return raw ? JSON.parse(raw) : null;
     } catch (e) {
       return null;
@@ -34,7 +36,7 @@
   }
 
   function logout() {
-    localStorage.removeItem(SESSION_KEY);
+    sessionStorage.removeItem(SESSION_KEY);
     window.location.href = 'login.html';
   }
 
@@ -53,9 +55,7 @@
     if (!el || !session) return;
     const esc = window.HealthUtil ? window.HealthUtil.escapeHtml : String;
     el.innerHTML = `
-      <span class="user-chip">👤 ${esc(session.displayName)}</span>
-      <a href="index.html" class="nav-link">New Assessment</a>
-      <a href="history.html" class="nav-link">History</a>
+      <span class="user-chip">${esc(session.displayName)}</span>
       <button type="button" class="btn btn-ghost btn-sm" id="logout-btn">Logout</button>
     `;
     const btn = document.getElementById('logout-btn');

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HealthScan — Model Performance</title>
+<link rel="stylesheet" href="css/style.css" />
+<script>
+  // Guard this page before it paints: bounce straight to login if not signed in.
+  (function () {
+    try {
+      if (!sessionStorage.getItem('healthscan_session')) {
+        window.location.replace('login.html');
+      }
+    } catch (e) {
+      window.location.replace('login.html');
+    }
+  })();
+</script>
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="app-sidebar">
+    <div class="sidebar-brand">HealthScan</div>
+    <nav class="sidebar-nav" aria-label="Main">
+      <a href="index.html" class="sidebar-link">New Assessment</a>
+      <a href="dashboard.html" class="sidebar-link">Dashboard</a>
+      <a href="patients.html" class="sidebar-link">Patient Management</a>
+      <a href="history.html" class="sidebar-link">History</a>
+      <div class="sidebar-divider"></div>
+      <a href="model-performance.html" class="sidebar-link" aria-current="page">Model Performance</a>
+    </nav>
+    <div class="sidebar-footer" id="user-bar"></div>
+  </aside>
+
+  <div class="app-main">
+
+    <section class="hero hero-compact">
+      <div class="container hero-inner">
+        <h1 class="hero-title">Model Performance</h1>
+        <p class="hero-subtitle">Held-out accuracy and F1 score for each trained condition model.</p>
+      </div>
+    </section>
+
+    <main class="container">
+
+      <div id="mp-offline" class="disclaimer hidden" role="alert">
+        <strong>Backend unreachable.</strong> Model performance data is served by the explainable ML backend —
+        start it (see <code>backend/README.md</code>) and reload this page.
+      </div>
+
+      <div id="mp-content" class="hidden">
+        <div id="mp-stats" class="stat-tiles"></div>
+
+        <section class="card">
+          <h2>Accuracy by Condition</h2>
+          <p class="hint">Held-out accuracy on the synthetic test split. These models are trained on synthetic,
+            rule-derived data (see <code>backend/README.md</code>) — high accuracy reflects how well a model
+            reproduces those rule-derived labels, not real diagnostic performance.</p>
+          <div class="chart-card-wrap">
+            <canvas id="accuracy-chart"></canvas>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="results-header">
+            <h2>All Models</h2>
+          </div>
+          <div id="model-list" class="history-list"></div>
+        </section>
+      </div>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>HealthScan — a client-side screening tool. No data leaves your browser.</p>
+      </div>
+    </footer>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/util.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/model-performance.js"></script>
+</body>
+</html>

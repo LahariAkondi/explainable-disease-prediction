@@ -1,5 +1,569 @@
 [
   {
+    "id": "1786581348793-sample0",
+    "date": "2026-08-13T00:35:48.000Z",
+    "recordedBy": "admin",
+    "patient": {
+      "name": "Vikram Rao",
+      "age": 61,
+      "gender": "male",
+      "height": 172,
+      "weight": 88,
+      "systolic": 158,
+      "diastolic": 98,
+      "fastingGlucose": 195,
+      "hba1c": 8.9,
+      "hemoglobin": 13.5,
+      "tsh": 2.4,
+      "totalCholesterol": 245,
+      "hdl": 36,
+      "ldl": 168,
+      "triglycerides": 230,
+      "sgot": 34,
+      "sgpt": 30,
+      "bilirubin": 0.9,
+      "urineGlucose": "positive",
+      "urineProtein": "trace",
+      "urineBlood": "negative",
+      "urineLeukocytes": "negative",
+      "urineNitrites": "negative",
+      "urinePusCells": 4
+    },
+    "findings": [
+      {
+        "id": "diabetes",
+        "name": "Diabetes Mellitus (likely)",
+        "severity": "high",
+        "probability": 0.8882,
+        "explanation": "Based on fasting glucose 195.0 mg/dL (≥126 mg/dL) and HbA1c 8.9% (≥6.5%), your blood sugar levels are in the diabetic range.",
+        "recommendations": [
+          "Consult a physician/endocrinologist for confirmatory testing and a treatment plan.",
+          "Reduce intake of refined sugar and processed carbohydrates.",
+          "Engage in at least 30 minutes of moderate physical activity most days.",
+          "Monitor blood glucose regularly and get periodic HbA1c checks."
+        ],
+        "shap": [
+          {
+            "feature": "HbA1c",
+            "value": 8.9,
+            "contribution": 0.3454
+          },
+          {
+            "feature": "Fasting Glucose",
+            "value": 195.0,
+            "contribution": 0.1741
+          },
+          {
+            "feature": "BMI",
+            "value": 29.7,
+            "contribution": 0.028
+          },
+          {
+            "feature": "Age",
+            "value": 61.0,
+            "contribution": 0.0067
+          },
+          {
+            "feature": "Gender",
+            "value": 0.0,
+            "contribution": 0.0006
+          }
+        ],
+        "lime": [
+          {
+            "feature": "HbA1c > 6.80",
+            "weight": 0.4883
+          },
+          {
+            "feature": "Fasting Glucose > 101.00",
+            "weight": 0.1334
+          },
+          {
+            "feature": "Age > 58.12",
+            "weight": 0.0132
+          },
+          {
+            "feature": "Gender <= 0.00",
+            "weight": -0.0057
+          },
+          {
+            "feature": "BMI > 25.00",
+            "weight": 0.0003
+          }
+        ]
+      },
+      {
+        "id": "hypertension",
+        "name": "Hypertension (Stage 2)",
+        "severity": "high",
+        "probability": 0.9952,
+        "explanation": "Blood pressure reading of 158.0/98.0 mmHg is above the normal range (<120/80 mmHg).",
+        "recommendations": [
+          "Reduce salt/sodium intake and limit processed foods.",
+          "Monitor blood pressure regularly at home.",
+          "Maintain a healthy weight and exercise regularly.",
+          "Limit alcohol and avoid smoking.",
+          "Consult a physician promptly — Stage 2 hypertension may need medication."
+        ],
+        "shap": [
+          {
+            "feature": "Systolic BP",
+            "value": 158.0,
+            "contribution": 0.3722
+          },
+          {
+            "feature": "Diastolic BP",
+            "value": 98.0,
+            "contribution": 0.3671
+          },
+          {
+            "feature": "BMI",
+            "value": 29.7,
+            "contribution": 0.0032
+          },
+          {
+            "feature": "Age",
+            "value": 61.0,
+            "contribution": 0.0027
+          }
+        ],
+        "lime": [
+          {
+            "feature": "Systolic BP > 132.00",
+            "weight": 0.5929
+          },
+          {
+            "feature": "Diastolic BP > 84.00",
+            "weight": 0.5478
+          },
+          {
+            "feature": "Age > 57.12",
+            "weight": -0.0054
+          },
+          {
+            "feature": "BMI > 24.60",
+            "weight": -0.003
+          }
+        ]
+      },
+      {
+        "id": "dyslipidemia",
+        "name": "Dyslipidemia (abnormal cholesterol/lipid profile)",
+        "severity": "moderate",
+        "probability": 0.9581,
+        "explanation": "Lipid panel shows: total cholesterol 245.0 mg/dL (high, ≥240); LDL 168.0 mg/dL (high, ≥160); triglycerides 230.0 mg/dL (high, ≥200); HDL 36.0 mg/dL (low, <40). This pattern is associated with increased cardiovascular risk.",
+        "recommendations": [
+          "Reduce saturated fat, trans fat, and fried food intake.",
+          "Increase fiber intake (fruits, vegetables, whole grains).",
+          "Exercise regularly to raise HDL and lower triglycerides.",
+          "Consult a physician regarding statin therapy if levels remain high."
+        ],
+        "shap": [
+          {
+            "feature": "Triglycerides",
+            "value": 230.0,
+            "contribution": 0.2261
+          },
+          {
+            "feature": "Total Cholesterol",
+            "value": 245.0,
+            "contribution": 0.2172
+          },
+          {
+            "feature": "LDL",
+            "value": 168.0,
+            "contribution": 0.1625
+          },
+          {
+            "feature": "HDL",
+            "value": 36.0,
+            "contribution": 0.0124
+          },
+          {
+            "feature": "Age",
+            "value": 61.0,
+            "contribution": 0.0038
+          }
+        ],
+        "lime": [
+          {
+            "feature": "Triglycerides > 175.00",
+            "weight": 0.5348
+          },
+          {
+            "feature": "Total Cholesterol > 215.00",
+            "weight": 0.4196
+          },
+          {
+            "feature": "LDL > 122.00",
+            "weight": 0.1879
+          },
+          {
+            "feature": "Gender <= 0.00",
+            "weight": 0.0065
+          },
+          {
+            "feature": "Age > 56.90",
+            "weight": -0.0042
+          }
+        ]
+      },
+      {
+        "id": "glycosuria",
+        "name": "Glycosuria (glucose in urine)",
+        "severity": "moderate",
+        "probability": 0.9965,
+        "explanation": "Glucose detected in urine, which typically occurs when blood sugar is significantly elevated and can support a diabetes diagnosis.",
+        "recommendations": [
+          "Get a fasting blood glucose and HbA1c test if not already done.",
+          "Consult a physician for evaluation."
+        ],
+        "shap": [
+          {
+            "feature": "Urine Glucose",
+            "value": 2.0,
+            "contribution": 0.4965
+          }
+        ],
+        "lime": [
+          {
+            "feature": "Urine Glucose > 0.00",
+            "weight": 0.3476
+          }
+        ]
+      },
+      {
+        "id": "overweight",
+        "name": "Overweight",
+        "severity": "info",
+        "probability": 0.4214,
+        "explanation": "BMI is 29.7 kg/m² (25–29.9), which is above the healthy range.",
+        "recommendations": [
+          "Increase physical activity.",
+          "Moderate portion sizes and reduce processed food intake."
+        ],
+        "shap": [
+          {
+            "feature": "Weight",
+            "value": 88.0,
+            "contribution": 0.1091
+          },
+          {
+            "feature": "Height",
+            "value": 172.0,
+            "contribution": 0.0658
+          },
+          {
+            "feature": "Age",
+            "value": 61.0,
+            "contribution": -0.0081
+          },
+          {
+            "feature": "Gender",
+            "value": 0.0,
+            "contribution": 0.0045
+          }
+        ],
+        "lime": [
+          {
+            "feature": "Height > 168.93",
+            "weight": -0.0498
+          },
+          {
+            "feature": "Age > 57.30",
+            "weight": -0.0141
+          },
+          {
+            "feature": "Weight > 71.90",
+            "weight": -0.0063
+          },
+          {
+            "feature": "Gender <= 0.00",
+            "weight": -0.0062
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1786576692137-6w8rb1",
+    "date": "2026-08-12T23:18:12.137Z",
+    "recordedBy": "admin",
+    "patient": {
+      "name": "ram",
+      "age": 23,
+      "gender": "male",
+      "height": 154,
+      "weight": 60,
+      "systolic": 120,
+      "diastolic": 80,
+      "fastingGlucose": 120,
+      "hba1c": 80,
+      "hemoglobin": 20,
+      "tsh": 10,
+      "totalCholesterol": 20,
+      "hdl": 20,
+      "ldl": 10,
+      "triglycerides": 19,
+      "sgot": 15,
+      "sgpt": 15,
+      "bilirubin": 15.27,
+      "urineGlucose": null,
+      "urineProtein": null,
+      "urineBlood": null,
+      "urineLeukocytes": null,
+      "urineNitrites": null,
+      "urinePusCells": null
+    },
+    "findings": [
+      {
+        "id": "diabetes",
+        "name": "Diabetes Mellitus (likely)",
+        "severity": "high",
+        "explanation": "Based on fasting glucose 120 mg/dL (100–125 mg/dL) and HbA1c 80% (≥6.5%), your blood sugar levels are in the diabetic range.",
+        "recommendations": [
+          "Consult a physician/endocrinologist for confirmatory testing and a treatment plan.",
+          "Reduce intake of refined sugar and processed carbohydrates.",
+          "Engage in at least 30 minutes of moderate physical activity most days.",
+          "Monitor blood glucose regularly and get periodic HbA1c checks."
+        ]
+      },
+      {
+        "id": "liver",
+        "name": "Liver Dysfunction (possible hepatitis / fatty liver)",
+        "severity": "high",
+        "explanation": "Liver panel shows abnormal values: total bilirubin 15.27 mg/dL (normal ≤1.2). This can indicate liver inflammation, fatty liver, or hepatitis.",
+        "recommendations": [
+          "Avoid alcohol and hepatotoxic medications until evaluated.",
+          "Consult a physician for further tests (viral hepatitis panel, liver ultrasound).",
+          "Maintain a healthy weight and balanced diet to reduce fatty liver risk."
+        ]
+      },
+      {
+        "id": "hypertension",
+        "name": "Hypertension (Stage 1)",
+        "severity": "moderate",
+        "explanation": "Blood pressure reading of 120/80 mmHg is above the normal range (<120/80 mmHg).",
+        "recommendations": [
+          "Reduce salt/sodium intake and limit processed foods.",
+          "Monitor blood pressure regularly at home.",
+          "Maintain a healthy weight and exercise regularly.",
+          "Limit alcohol and avoid smoking.",
+          "Recheck BP periodically and consult a doctor if it stays elevated."
+        ]
+      },
+      {
+        "id": "hypothyroid",
+        "name": "Hypothyroidism (likely)",
+        "severity": "moderate",
+        "explanation": "TSH is 10 mIU/L, above the normal range (0.4–4.0 mIU/L), suggesting an underactive thyroid.",
+        "recommendations": [
+          "Consult a physician/endocrinologist for confirmatory tests (free T4) and treatment.",
+          "Report symptoms like fatigue, weight gain, or cold intolerance to your doctor."
+        ]
+      },
+      {
+        "id": "overweight",
+        "name": "Overweight",
+        "severity": "info",
+        "explanation": "BMI is 25.3 kg/m² (25–29.9), which is above the healthy range.",
+        "recommendations": [
+          "Increase physical activity.",
+          "Moderate portion sizes and reduce processed food intake."
+        ]
+      },
+      {
+        "id": "dyslipidemia",
+        "name": "Dyslipidemia (abnormal cholesterol/lipid profile)",
+        "severity": "info",
+        "explanation": "Lipid panel shows: HDL 20 mg/dL (low, <40). This pattern is associated with increased cardiovascular risk.",
+        "recommendations": [
+          "Reduce saturated fat, trans fat, and fried food intake.",
+          "Increase fiber intake (fruits, vegetables, whole grains).",
+          "Exercise regularly to raise HDL and lower triglycerides.",
+          "Consult a physician regarding statin therapy if levels remain high."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1786576687843-6ulx10",
+    "date": "2026-08-12T23:18:07.843Z",
+    "recordedBy": "admin",
+    "patient": {
+      "name": "ram",
+      "age": 23,
+      "gender": "male",
+      "height": 154,
+      "weight": 60,
+      "systolic": 120,
+      "diastolic": 80,
+      "fastingGlucose": 120,
+      "hba1c": 80,
+      "hemoglobin": 20,
+      "tsh": 10,
+      "totalCholesterol": 20,
+      "hdl": 20,
+      "ldl": 10,
+      "triglycerides": 19,
+      "sgot": 15,
+      "sgpt": 15,
+      "bilirubin": 15.27,
+      "urineGlucose": null,
+      "urineProtein": null,
+      "urineBlood": null,
+      "urineLeukocytes": null,
+      "urineNitrites": null,
+      "urinePusCells": null
+    },
+    "findings": [
+      {
+        "id": "diabetes",
+        "name": "Diabetes Mellitus (likely)",
+        "severity": "high",
+        "explanation": "Based on fasting glucose 120 mg/dL (100–125 mg/dL) and HbA1c 80% (≥6.5%), your blood sugar levels are in the diabetic range.",
+        "recommendations": [
+          "Consult a physician/endocrinologist for confirmatory testing and a treatment plan.",
+          "Reduce intake of refined sugar and processed carbohydrates.",
+          "Engage in at least 30 minutes of moderate physical activity most days.",
+          "Monitor blood glucose regularly and get periodic HbA1c checks."
+        ]
+      },
+      {
+        "id": "liver",
+        "name": "Liver Dysfunction (possible hepatitis / fatty liver)",
+        "severity": "high",
+        "explanation": "Liver panel shows abnormal values: total bilirubin 15.27 mg/dL (normal ≤1.2). This can indicate liver inflammation, fatty liver, or hepatitis.",
+        "recommendations": [
+          "Avoid alcohol and hepatotoxic medications until evaluated.",
+          "Consult a physician for further tests (viral hepatitis panel, liver ultrasound).",
+          "Maintain a healthy weight and balanced diet to reduce fatty liver risk."
+        ]
+      },
+      {
+        "id": "hypertension",
+        "name": "Hypertension (Stage 1)",
+        "severity": "moderate",
+        "explanation": "Blood pressure reading of 120/80 mmHg is above the normal range (<120/80 mmHg).",
+        "recommendations": [
+          "Reduce salt/sodium intake and limit processed foods.",
+          "Monitor blood pressure regularly at home.",
+          "Maintain a healthy weight and exercise regularly.",
+          "Limit alcohol and avoid smoking.",
+          "Recheck BP periodically and consult a doctor if it stays elevated."
+        ]
+      },
+      {
+        "id": "hypothyroid",
+        "name": "Hypothyroidism (likely)",
+        "severity": "moderate",
+        "explanation": "TSH is 10 mIU/L, above the normal range (0.4–4.0 mIU/L), suggesting an underactive thyroid.",
+        "recommendations": [
+          "Consult a physician/endocrinologist for confirmatory tests (free T4) and treatment.",
+          "Report symptoms like fatigue, weight gain, or cold intolerance to your doctor."
+        ]
+      },
+      {
+        "id": "overweight",
+        "name": "Overweight",
+        "severity": "info",
+        "explanation": "BMI is 25.3 kg/m² (25–29.9), which is above the healthy range.",
+        "recommendations": [
+          "Increase physical activity.",
+          "Moderate portion sizes and reduce processed food intake."
+        ]
+      },
+      {
+        "id": "dyslipidemia",
+        "name": "Dyslipidemia (abnormal cholesterol/lipid profile)",
+        "severity": "info",
+        "explanation": "Lipid panel shows: HDL 20 mg/dL (low, <40). This pattern is associated with increased cardiovascular risk.",
+        "recommendations": [
+          "Reduce saturated fat, trans fat, and fried food intake.",
+          "Increase fiber intake (fruits, vegetables, whole grains).",
+          "Exercise regularly to raise HDL and lower triglycerides.",
+          "Consult a physician regarding statin therapy if levels remain high."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1786494948793-sample1",
+    "date": "2026-08-12T00:35:48.000Z",
+    "recordedBy": "lahari",
+    "patient": {
+      "name": "Anjali Nair",
+      "age": 29,
+      "gender": "female",
+      "height": 162,
+      "weight": 55,
+      "systolic": 108,
+      "diastolic": 70,
+      "fastingGlucose": 84,
+      "hba1c": 5.0,
+      "hemoglobin": 8.6,
+      "tsh": 2.0,
+      "totalCholesterol": 165,
+      "hdl": 58,
+      "ldl": 90,
+      "triglycerides": 95,
+      "sgot": 18,
+      "sgpt": 19,
+      "bilirubin": 0.5,
+      "urineGlucose": "negative",
+      "urineProtein": "negative",
+      "urineBlood": "negative",
+      "urineLeukocytes": "negative",
+      "urineNitrites": "negative",
+      "urinePusCells": 2
+    },
+    "findings": [
+      {
+        "id": "anemia",
+        "name": "Anemia",
+        "severity": "moderate",
+        "probability": 0.9157,
+        "explanation": "Hemoglobin is 8.6 g/dL, below the normal threshold of 12 g/dL for women.",
+        "recommendations": [
+          "Increase iron-rich foods (leafy greens, legumes, red meat, fortified cereals).",
+          "Pair iron-rich foods with vitamin C to improve absorption.",
+          "Consult a physician for further tests (iron studies, B12, folate) if levels persist."
+        ],
+        "shap": [
+          {
+            "feature": "Hemoglobin",
+            "value": 8.6,
+            "contribution": 0.5504
+          },
+          {
+            "feature": "Gender",
+            "value": 1.0,
+            "contribution": 0.0212
+          },
+          {
+            "feature": "Age",
+            "value": 29.0,
+            "contribution": 0.0108
+          }
+        ],
+        "lime": [
+          {
+            "feature": "Hemoglobin <= 12.00",
+            "weight": 0.5878
+          },
+          {
+            "feature": "0.00 < Gender <= 1.00",
+            "weight": -0.1898
+          },
+          {
+            "feature": "Age <= 33.40",
+            "weight": 0.0084
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "1786560546525-0-3b08ut",
     "date": "2026-08-11T18:49:06.525Z",
     "recordedBy": "admin",
@@ -80,6 +644,817 @@
     ]
   },
   {
+    "id": "1786408548793-sample2",
+    "date": "2026-08-11T00:35:48.000Z",
+    "recordedBy": "admin",
+    "patient": {
+      "name": "Farhan Sheikh",
+      "age": 38,
+      "gender": "male",
+      "height": 178,
+      "weight": 76,
+      "systolic": 122,
+      "diastolic": 78,
+      "fastingGlucose": 91,
+      "hba1c": 5.3,
+      "hemoglobin": 14.6,
+      "tsh": 11.2,
+      "totalCholesterol": 188,
+      "hdl": 44,
+      "ldl": 112,
+      "triglycerides": 140,
+      "sgot": 24,
+      "sgpt": 26,
+      "bilirubin": 0.7,
+      "urineGlucose": "negative",
+      "urineProtein": "negative",
+      "urineBlood": "negative",
+      "urineLeukocytes": "negative",
+      "urineNitrites": "negative",
+      "urinePusCells": 3
+    },
+    "findings": [
+      {
+        "id": "hypothyroid",
+        "name": "Hypothyroidism (likely)",
+        "severity": "high",
+        "probability": 0.957,
+        "explanation": "TSH is 11.2 mIU/L, above the normal range (0.4–4.0 mIU/L), suggesting an underactive thyroid.",
+        "recommendations": [
+          "Consult a physician/endocrinologist for confirmatory tests (free T4) and treatment.",
+          "Report symptoms like fatigue, weight gain, or cold intolerance to your doctor."
+        ],
+        "shap": [
+          {
+            "feature": "TSH",
+            "value": 11.2,
+            "contribution": 0.7052
+          },
+          {
+            "feature": "Age",
+            "value": 38.0,
+            "contribution": 0.005
+          },
+          {
+            "feature": "Gender",
+            "value": 0.0,
+            "contribution": -0.0032
+          }
+        ],
+        "lime": [
+          {
+            "feature": "TSH > 2.94",
+            "weight": 0.0863
+          },
+          {
+            "feature": "Gender <= 0.00",
+            "weight": 0.0059
+          },
+          {
+            "feature": "32.58 < Age <= 44.60",
+            "weight": 0.0055
+          }
+        ]
+      },
+      {
+        "id": "hypertension",
+        "name": "Elevated Blood Pressure",
+        "severity": "info",
+        "probability": 0.7116,
+        "explanation": "Blood pressure reading of 122.0/78.0 mmHg is above the normal range (<120/80 mmHg).",
+        "recommendations": [
+          "Reduce salt/sodium intake and limit processed foods.",
+          "Monitor blood pressure regularly at home.",
+          "Maintain a healthy weight and exercise regularly.",
+          "Limit alcohol and avoid smoking.",
+          "Recheck BP periodically and consult a doctor if it stays elevated."
+        ],
+        "shap": [
+          {
+            "feature": "Systolic BP",
+            "value": 122.0,
+            "contribution": 0.3297
+          },
+          {
+            "feature": "Diastolic BP",
+            "value": 78.0,
+            "contribution": 0.1344
+          },
+          {
+            "feature": "BMI",
+            "value": 24.0,
+            "contribution": -0.0017
+          },
+          {
+            "feature": "Age",
+            "value": 38.0,
+            "contribution": -0.0008
+          }
+        ],
+        "lime": [
+          {
+            "feature": "115.00 < Systolic BP <= 123.00",
+            "weight": 0.251
+          },
+          {
+            "feature": "72.00 < Diastolic BP <= 78.00",
+            "weight": 0.217
+          },
+          {
+            "feature": "23.20 < BMI <= 24.60",
+            "weight": 0.0224
+          },
+          {
+            "feature": "31.88 < Age <= 44.60",
+            "weight": 0.0029
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1786325914774-more-rahulverma",
+    "date": "2026-08-10T01:38:34.000Z",
+    "recordedBy": "admin",
+    "patient": {
+      "name": "Rahul Verma",
+      "gender": "male",
+      "age": 47,
+      "height": 171,
+      "weight": 80,
+      "systolic": 134,
+      "diastolic": 86,
+      "fastingGlucose": 165,
+      "hba1c": 7.6,
+      "hemoglobin": 13.9,
+      "tsh": 2.0,
+      "totalCholesterol": 210,
+      "hdl": 43,
+      "ldl": 132,
+      "triglycerides": 168,
+      "sgot": 27,
+      "sgpt": 29,
+      "bilirubin": 0.8,
+      "urineGlucose": "positive",
+      "urineProtein": "negative",
+      "urineBlood": "negative",
+      "urineLeukocytes": "negative",
+      "urineNitrites": "negative",
+      "urinePusCells": 3
+    },
+    "findings": [
+      {
+        "id": "diabetes",
+        "name": "Diabetes Mellitus (likely)",
+        "severity": "high",
+        "probability": 0.8888,
+        "explanation": "Based on fasting glucose 165.0 mg/dL (≥126 mg/dL) and HbA1c 7.6% (≥6.5%), your blood sugar levels are in the diabetic range.",
+        "recommendations": [
+          "Consult a physician/endocrinologist for confirmatory testing and a treatment plan.",
+          "Reduce intake of refined sugar and processed carbohydrates.",
+          "Engage in at least 30 minutes of moderate physical activity most days.",
+          "Monitor blood glucose regularly and get periodic HbA1c checks."
+        ],
+        "shap": [
+          {
+            "feature": "HbA1c",
+            "value": 7.6,
+            "contribution": 0.3507
+          },
+          {
+            "feature": "Fasting Glucose",
+            "value": 165.0,
+            "contribution": 0.1663
+          },
+          {
+            "feature": "BMI",
+            "value": 27.4,
+            "contribution": 0.0231
+          },
+          {
+            "feature": "Age",
+            "value": 47.0,
+            "contribution": 0.0153
+          },
+          {
+            "feature": "Gender",
+            "value": 0.0,
+            "contribution": 0.0001
+          }
+        ],
+        "lime": [
+          {
+            "feature": "HbA1c > 6.80",
+            "weight": 0.4855
+          },
+          {
+            "feature": "Fasting Glucose > 101.00",
+            "weight": 0.1371
+          },
+          {
+            "feature": "BMI > 25.00",
+            "weight": 0.0168
+          },
+          {
+            "feature": "46.00 < Age <= 58.12",
+            "weight": -0.0071
+          },
+          {
+            "feature": "Gender <= 0.00",
+            "weight": -0.0034
+          }
+        ]
+      },
+      {
+        "id": "hypertension",
+        "name": "Hypertension (Stage 1)",
+        "severity": "moderate",
+        "probability": 0.9665,
+        "explanation": "Blood pressure reading of 134.0/86.0 mmHg is above the normal range (<120/80 mmHg).",
+        "recommendations": [
+          "Reduce salt/sodium intake and limit processed foods.",
+          "Monitor blood pressure regularly at home.",
+          "Maintain a healthy weight and exercise regularly.",
+          "Limit alcohol and avoid smoking.",
+          "Recheck BP periodically and consult a doctor if it stays elevated."
+        ],
+        "shap": [
+          {
+            "feature": "Diastolic BP",
+            "value": 86.0,
+            "contribution": 0.3609
+          },
+          {
+            "feature": "Systolic BP",
+            "value": 134.0,
+            "contribution": 0.3524
+          },
+          {
+            "feature": "Age",
+            "value": 47.0,
+            "contribution": 0.0027
+          },
+          {
+            "feature": "BMI",
+            "value": 27.4,
+            "contribution": 0.0005
+          }
+        ],
+        "lime": [
+          {
+            "feature": "Systolic BP > 132.00",
+            "weight": -0.0852
+          },
+          {
+            "feature": "44.60 < Age <= 57.12",
+            "weight": 0.024
+          },
+          {
+            "feature": "BMI > 24.60",
+            "weight": -0.0107
+          },
+          {
+            "feature": "Diastolic BP > 84.00",
+            "weight": 0.0095
+          }
+        ]
+      },
+      {
+        "id": "glycosuria",
+        "name": "Glycosuria (glucose in urine)",
+        "severity": "moderate",
+        "probability": 0.9965,
+        "explanation": "Glucose detected in urine, which typically occurs when blood sugar is significantly elevated and can support a diabetes diagnosis.",
+        "recommendations": [
+          "Get a fasting blood glucose and HbA1c test if not already done.",
+          "Consult a physician for evaluation."
+        ],
+        "shap": [
+          {
+            "feature": "Urine Glucose",
+            "value": 2.0,
+            "contribution": 0.4965
+          }
+        ],
+        "lime": [
+          {
+            "feature": "Urine Glucose > 0.00",
+            "weight": 0.3383
+          }
+        ]
+      },
+      {
+        "id": "overweight",
+        "name": "Overweight",
+        "severity": "info",
+        "probability": 0.8464,
+        "explanation": "BMI is 27.4 kg/m² (25–29.9), which is above the healthy range.",
+        "recommendations": [
+          "Increase physical activity.",
+          "Moderate portion sizes and reduce processed food intake."
+        ],
+        "shap": [
+          {
+            "feature": "Weight",
+            "value": 80.0,
+            "contribution": 0.4556
+          },
+          {
+            "feature": "Height",
+            "value": 171.0,
+            "contribution": 0.1193
+          },
+          {
+            "feature": "Gender",
+            "value": 0.0,
+            "contribution": 0.0272
+          },
+          {
+            "feature": "Age",
+            "value": 47.0,
+            "contribution": -0.0056
+          }
+        ],
+        "lime": [
+          {
+            "feature": "Height > 168.93",
+            "weight": -0.0599
+          },
+          {
+            "feature": "Gender <= 0.00",
+            "weight": -0.0231
+          },
+          {
+            "feature": "Weight > 71.90",
+            "weight": -0.0087
+          },
+          {
+            "feature": "44.40 < Age <= 57.30",
+            "weight": 0.0084
+          }
+        ]
+      },
+      {
+        "id": "dyslipidemia",
+        "name": "Dyslipidemia (abnormal cholesterol/lipid profile)",
+        "severity": "info",
+        "probability": 0.8964,
+        "explanation": "Lipid panel shows: total cholesterol 210.0 mg/dL (borderline, 200–239); LDL 132.0 mg/dL (borderline, 130–159); triglycerides 168.0 mg/dL (borderline, 150–199). This pattern is associated with increased cardiovascular risk.",
+        "recommendations": [
+          "Reduce saturated fat, trans fat, and fried food intake.",
+          "Increase fiber intake (fruits, vegetables, whole grains).",
+          "Exercise regularly to raise HDL and lower triglycerides.",
+          "Consult a physician regarding statin therapy if levels remain high."
+        ],
+        "shap": [
+          {
+            "feature": "Total Cholesterol",
+            "value": 210.0,
+            "contribution": 0.3237
+          },
+          {
+            "feature": "Triglycerides",
+            "value": 168.0,
+            "contribution": 0.2273
+          },
+          {
+            "feature": "LDL",
+            "value": 132.0,
+            "contribution": 0.0181
+          },
+          {
+            "feature": "Gender",
+            "value": 0.0,
+            "contribution": -0.0082
+          },
+          {
+            "feature": "Age",
+            "value": 47.0,
+            "contribution": 0.0012
+          }
+        ],
+        "lime": [
+          {
+            "feature": "138.00 < Triglycerides <= 175.00",
+            "weight": 0.2673
+          },
+          {
+            "feature": "193.00 < Total Cholesterol <= 215.00",
+            "weight": 0.2606
+          },
+          {
+            "feature": "HDL <= 44.00",
+            "weight": 0.1648
+          },
+          {
+            "feature": "Gender <= 0.00",
+            "weight": -0.0213
+          },
+          {
+            "feature": "LDL > 122.00",
+            "weight": -0.0101
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1786322148793-sample3",
+    "date": "2026-08-10T00:35:48.000Z",
+    "recordedBy": "lahari",
+    "patient": {
+      "name": "Meera Iyer",
+      "age": 52,
+      "gender": "female",
+      "height": 158,
+      "weight": 63,
+      "systolic": 128,
+      "diastolic": 82,
+      "fastingGlucose": 96,
+      "hba1c": 5.5,
+      "hemoglobin": 12.1,
+      "tsh": 3.1,
+      "totalCholesterol": 175,
+      "hdl": 55,
+      "ldl": 98,
+      "triglycerides": 105,
+      "sgot": 20,
+      "sgpt": 21,
+      "bilirubin": 0.6,
+      "urineGlucose": "negative",
+      "urineProtein": "negative",
+      "urineBlood": "positive",
+      "urineLeukocytes": "positive",
+      "urineNitrites": "positive",
+      "urinePusCells": 14
+    },
+    "findings": [
+      {
+        "id": "hypertension",
+        "name": "Hypertension (Stage 1)",
+        "severity": "moderate",
+        "probability": 0.9522,
+        "explanation": "Blood pressure reading of 128.0/82.0 mmHg is above the normal range (<120/80 mmHg).",
+        "recommendations": [
+          "Reduce salt/sodium intake and limit processed foods.",
+          "Monitor blood pressure regularly at home.",
+          "Maintain a healthy weight and exercise regularly.",
+          "Limit alcohol and avoid smoking.",
+          "Recheck BP periodically and consult a doctor if it stays elevated."
+        ],
+        "shap": [
+          {
+            "feature": "Diastolic BP",
+            "value": 82.0,
+            "contribution": 0.5951
+          },
+          {
+            "feature": "Systolic BP",
+            "value": 128.0,
+            "contribution": 0.1083
+          },
+          {
+            "feature": "BMI",
+            "value": 25.2,
+            "contribution": -0.0008
+          },
+          {
+            "feature": "Age",
+            "value": 52.0,
+            "contribution": -0.0005
+          }
+        ],
+        "lime": [
+          {
+            "feature": "78.00 < Diastolic BP <= 84.00",
+            "weight": 0.5307
+          },
+          {
+            "feature": "123.00 < Systolic BP <= 132.00",
+            "weight": 0.1155
+          },
+          {
+            "feature": "BMI > 24.60",
+            "weight": -0.0178
+          },
+          {
+            "feature": "44.60 < Age <= 57.12",
+            "weight": 0.0081
+          }
+        ]
+      },
+      {
+        "id": "uti",
+        "name": "Urinary Tract Infection (possible)",
+        "severity": "moderate",
+        "probability": 0.9671,
+        "explanation": "Urinalysis shows leukocytes positive, nitrites positive, pus cells 14.0/HPF (elevated, normal ≤5), which is commonly associated with a urinary tract infection.",
+        "recommendations": [
+          "Drink plenty of water.",
+          "Consult a physician — a urine culture and antibiotics may be needed.",
+          "Avoid holding urine for long periods."
+        ],
+        "shap": [
+          {
+            "feature": "Urine Nitrites",
+            "value": 1.0,
+            "contribution": 0.678
+          },
+          {
+            "feature": "Urine Pus Cells",
+            "value": 14.0,
+            "contribution": -0.0299
+          },
+          {
+            "feature": "Urine Leukocytes",
+            "value": 1.0,
+            "contribution": -0.0188
+          },
+          {
+            "feature": "Age",
+            "value": 52.0,
+            "contribution": 0.0054
+          },
+          {
+            "feature": "Gender",
+            "value": 1.0,
+            "contribution": -0.0011
+          }
+        ],
+        "lime": [
+          {
+            "feature": "Urine Nitrites > 0.00",
+            "weight": 0.8315
+          },
+          {
+            "feature": "Urine Leukocytes > 0.00",
+            "weight": -0.0407
+          },
+          {
+            "feature": "Urine Pus Cells > 5.00",
+            "weight": -0.0397
+          },
+          {
+            "feature": "45.10 < Age <= 57.20",
+            "weight": 0.0056
+          },
+          {
+            "feature": "0.00 < Gender <= 1.00",
+            "weight": 0.0026
+          }
+        ]
+      },
+      {
+        "id": "overweight",
+        "name": "Overweight",
+        "severity": "info",
+        "probability": 0.4854,
+        "explanation": "BMI is 25.2 kg/m² (25–29.9), which is above the healthy range.",
+        "recommendations": [
+          "Increase physical activity.",
+          "Moderate portion sizes and reduce processed food intake."
+        ],
+        "shap": [
+          {
+            "feature": "Weight",
+            "value": 63.0,
+            "contribution": 0.1538
+          },
+          {
+            "feature": "Height",
+            "value": 158.0,
+            "contribution": 0.0672
+          },
+          {
+            "feature": "Gender",
+            "value": 1.0,
+            "contribution": 0.0104
+          },
+          {
+            "feature": "Age",
+            "value": 52.0,
+            "contribution": 0.004
+          }
+        ],
+        "lime": [
+          {
+            "feature": "Height <= 159.10",
+            "weight": 0.1443
+          },
+          {
+            "feature": "56.80 < Weight <= 63.20",
+            "weight": 0.072
+          },
+          {
+            "feature": "0.00 < Gender <= 1.00",
+            "weight": 0.0249
+          },
+          {
+            "feature": "44.40 < Age <= 57.30",
+            "weight": 0.0015
+          }
+        ]
+      },
+      {
+        "id": "kidney",
+        "name": "Possible Kidney Involvement",
+        "severity": "info",
+        "probability": 0.9711,
+        "explanation": "Urinalysis shows blood positive (hematuria). This can be a sign of kidney irritation, infection, or, if persistent, kidney disease — especially in combination with diabetes or hypertension.",
+        "recommendations": [
+          "Consult a physician for further kidney function tests (serum creatinine, eGFR).",
+          "Keep blood sugar and blood pressure well controlled, as both affect kidney health.",
+          "Stay well hydrated unless advised otherwise by a doctor."
+        ],
+        "shap": [
+          {
+            "feature": "Urine Blood",
+            "value": 1.0,
+            "contribution": 0.504
+          },
+          {
+            "feature": "Urine Protein",
+            "value": 0.0,
+            "contribution": 0.1309
+          },
+          {
+            "feature": "Age",
+            "value": 52.0,
+            "contribution": 0.0036
+          },
+          {
+            "feature": "Hypertension Indicator",
+            "value": 0.0,
+            "contribution": -0.0012
+          },
+          {
+            "feature": "Diabetes Indicator",
+            "value": 0.0,
+            "contribution": 0.0004
+          }
+        ],
+        "lime": [
+          {
+            "feature": "Urine Blood > 0.00",
+            "weight": 0.7314
+          },
+          {
+            "feature": "Urine Protein <= 0.00",
+            "weight": 0.0844
+          },
+          {
+            "feature": "Hypertension Indicator <= 0.00",
+            "weight": 0.0088
+          },
+          {
+            "feature": "44.90 < Age <= 58.00",
+            "weight": 0.0065
+          },
+          {
+            "feature": "Diabetes Indicator <= 0.00",
+            "weight": 0.0058
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1786235748793-sample4",
+    "date": "2026-08-09T00:35:48.000Z",
+    "recordedBy": "admin",
+    "patient": {
+      "name": "Karan Patel",
+      "age": 44,
+      "gender": "male",
+      "height": 174,
+      "weight": 82,
+      "systolic": 118,
+      "diastolic": 76,
+      "fastingGlucose": 89,
+      "hba1c": 5.2,
+      "hemoglobin": 15.0,
+      "tsh": 1.9,
+      "totalCholesterol": 160,
+      "hdl": 50,
+      "ldl": 92,
+      "triglycerides": 100,
+      "sgot": 88,
+      "sgpt": 95,
+      "bilirubin": 1.8,
+      "urineGlucose": "negative",
+      "urineProtein": "negative",
+      "urineBlood": "negative",
+      "urineLeukocytes": "negative",
+      "urineNitrites": "negative",
+      "urinePusCells": 1
+    },
+    "findings": [
+      {
+        "id": "liver",
+        "name": "Liver Dysfunction (possible hepatitis / fatty liver)",
+        "severity": "moderate",
+        "probability": 0.9661,
+        "explanation": "Liver panel shows abnormal values: SGOT/AST 88.0 U/L (normal ≤40); SGPT/ALT 95.0 U/L (normal ≤41); total bilirubin 1.8 mg/dL (normal ≤1.2). This can indicate liver inflammation, fatty liver, or hepatitis.",
+        "recommendations": [
+          "Avoid alcohol and hepatotoxic medications until evaluated.",
+          "Consult a physician for further tests (viral hepatitis panel, liver ultrasound).",
+          "Maintain a healthy weight and balanced diet to reduce fatty liver risk."
+        ],
+        "shap": [
+          {
+            "feature": "Bilirubin",
+            "value": 1.8,
+            "contribution": 0.2267
+          },
+          {
+            "feature": "SGPT/ALT",
+            "value": 95.0,
+            "contribution": 0.215
+          },
+          {
+            "feature": "SGOT/AST",
+            "value": 88.0,
+            "contribution": 0.187
+          },
+          {
+            "feature": "Age",
+            "value": 44.0,
+            "contribution": 0.0041
+          }
+        ],
+        "lime": [
+          {
+            "feature": "SGOT/AST > 33.00",
+            "weight": 0.3061
+          },
+          {
+            "feature": "SGPT/ALT > 32.00",
+            "weight": 0.2475
+          },
+          {
+            "feature": "Bilirubin > 0.94",
+            "weight": 0.2002
+          },
+          {
+            "feature": "32.88 < Age <= 44.60",
+            "weight": -0.0053
+          }
+        ]
+      },
+      {
+        "id": "overweight",
+        "name": "Overweight",
+        "severity": "info",
+        "probability": 0.864,
+        "explanation": "BMI is 27.1 kg/m² (25–29.9), which is above the healthy range.",
+        "recommendations": [
+          "Increase physical activity.",
+          "Moderate portion sizes and reduce processed food intake."
+        ],
+        "shap": [
+          {
+            "feature": "Weight",
+            "value": 82.0,
+            "contribution": 0.46
+          },
+          {
+            "feature": "Height",
+            "value": 174.0,
+            "contribution": 0.1347
+          },
+          {
+            "feature": "Gender",
+            "value": 0.0,
+            "contribution": 0.0232
+          },
+          {
+            "feature": "Age",
+            "value": 44.0,
+            "contribution": -0.0039
+          }
+        ],
+        "lime": [
+          {
+            "feature": "Height > 168.93",
+            "weight": -0.0327
+          },
+          {
+            "feature": "Gender <= 0.00",
+            "weight": -0.0255
+          },
+          {
+            "feature": "Weight > 71.90",
+            "weight": -0.0028
+          },
+          {
+            "feature": "33.18 < Age <= 44.40",
+            "weight": 0.0001
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "1786560546526-1-o7qir6",
     "date": "2026-08-08T18:49:06.526Z",
     "recordedBy": "lahari",
@@ -125,6 +1500,191 @@
     ]
   },
   {
+    "id": "1786153114774-more-sanjaygupta",
+    "date": "2026-08-08T01:38:34.000Z",
+    "recordedBy": "lahari",
+    "patient": {
+      "name": "Sanjay Gupta",
+      "gender": "male",
+      "age": 55,
+      "height": 174,
+      "weight": 85,
+      "systolic": 122,
+      "diastolic": 78,
+      "fastingGlucose": 91,
+      "hba1c": 5.4,
+      "hemoglobin": 15.0,
+      "tsh": 1.9,
+      "totalCholesterol": 188,
+      "hdl": 47,
+      "ldl": 110,
+      "triglycerides": 130,
+      "sgot": 24,
+      "sgpt": 22,
+      "bilirubin": 0.8,
+      "urineGlucose": "negative",
+      "urineProtein": "negative",
+      "urineBlood": "negative",
+      "urineLeukocytes": "negative",
+      "urineNitrites": "negative",
+      "urinePusCells": 1
+    },
+    "findings": [
+      {
+        "id": "hypertension",
+        "name": "Elevated Blood Pressure",
+        "severity": "info",
+        "probability": 0.7237,
+        "explanation": "Blood pressure reading of 122.0/78.0 mmHg is above the normal range (<120/80 mmHg).",
+        "recommendations": [
+          "Reduce salt/sodium intake and limit processed foods.",
+          "Monitor blood pressure regularly at home.",
+          "Maintain a healthy weight and exercise regularly.",
+          "Limit alcohol and avoid smoking.",
+          "Recheck BP periodically and consult a doctor if it stays elevated."
+        ],
+        "shap": [
+          {
+            "feature": "Systolic BP",
+            "value": 122.0,
+            "contribution": 0.3316
+          },
+          {
+            "feature": "Diastolic BP",
+            "value": 78.0,
+            "contribution": 0.1379
+          },
+          {
+            "feature": "Age",
+            "value": 55.0,
+            "contribution": 0.0066
+          },
+          {
+            "feature": "BMI",
+            "value": 28.1,
+            "contribution": -0.0023
+          }
+        ],
+        "lime": [
+          {
+            "feature": "115.00 < Systolic BP <= 123.00",
+            "weight": 0.2454
+          },
+          {
+            "feature": "72.00 < Diastolic BP <= 78.00",
+            "weight": 0.1998
+          },
+          {
+            "feature": "BMI > 24.60",
+            "weight": 0.0056
+          },
+          {
+            "feature": "44.60 < Age <= 57.12",
+            "weight": -0.0047
+          }
+        ]
+      },
+      {
+        "id": "overweight",
+        "name": "Overweight",
+        "severity": "info",
+        "probability": 0.8803,
+        "explanation": "BMI is 28.1 kg/m² (25–29.9), which is above the healthy range.",
+        "recommendations": [
+          "Increase physical activity.",
+          "Moderate portion sizes and reduce processed food intake."
+        ],
+        "shap": [
+          {
+            "feature": "Weight",
+            "value": 85.0,
+            "contribution": 0.3824
+          },
+          {
+            "feature": "Height",
+            "value": 174.0,
+            "contribution": 0.2233
+          },
+          {
+            "feature": "Gender",
+            "value": 0.0,
+            "contribution": 0.0233
+          },
+          {
+            "feature": "Age",
+            "value": 55.0,
+            "contribution": 0.0013
+          }
+        ],
+        "lime": [
+          {
+            "feature": "Height > 168.93",
+            "weight": -0.0453
+          },
+          {
+            "feature": "Gender <= 0.00",
+            "weight": -0.0218
+          },
+          {
+            "feature": "Weight > 71.90",
+            "weight": -0.0098
+          },
+          {
+            "feature": "44.40 < Age <= 57.30",
+            "weight": -0.0024
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1785893914774-more-nehajoshi",
+    "date": "2026-08-05T01:38:34.000Z",
+    "recordedBy": "lahari",
+    "patient": {
+      "name": "Neha Joshi",
+      "gender": "female",
+      "age": 27,
+      "height": 163,
+      "weight": 57,
+      "systolic": 110,
+      "diastolic": 70,
+      "fastingGlucose": 86,
+      "hba1c": 5.0,
+      "hemoglobin": 13.0,
+      "tsh": 2.2,
+      "totalCholesterol": 170,
+      "hdl": 58,
+      "ldl": 95,
+      "triglycerides": 100,
+      "sgot": 19,
+      "sgpt": 20,
+      "bilirubin": 0.5,
+      "urineGlucose": "negative",
+      "urineProtein": "negative",
+      "urineBlood": "negative",
+      "urineLeukocytes": "negative",
+      "urineNitrites": "negative",
+      "urinePusCells": 1
+    },
+    "findings": [
+      {
+        "id": "normal",
+        "name": "No abnormalities detected",
+        "severity": "ok",
+        "probability": 1.0,
+        "explanation": "Based on the values provided, all parameters fall within typical reference ranges.",
+        "recommendations": [
+          "Maintain a balanced diet and regular physical activity.",
+          "Continue routine health check-ups.",
+          "Provide more test results for a more complete screening."
+        ],
+        "shap": [],
+        "lime": []
+      }
+    ]
+  },
+  {
     "id": "1786560546526-2-663s5g",
     "date": "2026-08-03T18:49:06.526Z",
     "recordedBy": "admin",
@@ -164,6 +1724,341 @@
           "Maintain a balanced diet and regular physical activity.",
           "Continue routine health check-ups.",
           "Provide more test results for a more complete screening."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1785548314774-more-arvindmenon",
+    "date": "2026-08-01T01:38:34.000Z",
+    "recordedBy": "admin",
+    "patient": {
+      "name": "Arvind Menon",
+      "gender": "male",
+      "age": 36,
+      "height": 176,
+      "weight": 74,
+      "systolic": 124,
+      "diastolic": 80,
+      "fastingGlucose": 94,
+      "hba1c": 5.3,
+      "hemoglobin": 14.5,
+      "tsh": 2.5,
+      "totalCholesterol": 175,
+      "hdl": 49,
+      "ldl": 100,
+      "triglycerides": 110,
+      "sgot": 22,
+      "sgpt": 24,
+      "bilirubin": 0.6,
+      "urineGlucose": "negative",
+      "urineProtein": "negative",
+      "urineBlood": "positive",
+      "urineLeukocytes": "positive",
+      "urineNitrites": "positive",
+      "urinePusCells": 18
+    },
+    "findings": [
+      {
+        "id": "hypertension",
+        "name": "Hypertension (Stage 1)",
+        "severity": "moderate",
+        "probability": 0.9541,
+        "explanation": "Blood pressure reading of 124.0/80.0 mmHg is above the normal range (<120/80 mmHg).",
+        "recommendations": [
+          "Reduce salt/sodium intake and limit processed foods.",
+          "Monitor blood pressure regularly at home.",
+          "Maintain a healthy weight and exercise regularly.",
+          "Limit alcohol and avoid smoking.",
+          "Recheck BP periodically and consult a doctor if it stays elevated."
+        ],
+        "shap": [
+          {
+            "feature": "Diastolic BP",
+            "value": 80.0,
+            "contribution": 0.5963
+          },
+          {
+            "feature": "Systolic BP",
+            "value": 124.0,
+            "contribution": 0.1037
+          },
+          {
+            "feature": "BMI",
+            "value": 23.9,
+            "contribution": 0.0022
+          },
+          {
+            "feature": "Age",
+            "value": 36.0,
+            "contribution": 0.0019
+          }
+        ],
+        "lime": [
+          {
+            "feature": "78.00 < Diastolic BP <= 84.00",
+            "weight": 0.5596
+          },
+          {
+            "feature": "123.00 < Systolic BP <= 132.00",
+            "weight": 0.0985
+          },
+          {
+            "feature": "23.20 < BMI <= 24.60",
+            "weight": -0.0427
+          },
+          {
+            "feature": "31.88 < Age <= 44.60",
+            "weight": -0.0017
+          }
+        ]
+      },
+      {
+        "id": "uti",
+        "name": "Urinary Tract Infection (possible)",
+        "severity": "moderate",
+        "probability": 0.9183,
+        "explanation": "Urinalysis shows leukocytes positive, nitrites positive, pus cells 18.0/HPF (elevated, normal ≤5), which is commonly associated with a urinary tract infection.",
+        "recommendations": [
+          "Drink plenty of water.",
+          "Consult a physician — a urine culture and antibiotics may be needed.",
+          "Avoid holding urine for long periods."
+        ],
+        "shap": [
+          {
+            "feature": "Urine Nitrites",
+            "value": 1.0,
+            "contribution": 0.6591
+          },
+          {
+            "feature": "Urine Pus Cells",
+            "value": 18.0,
+            "contribution": -0.0378
+          },
+          {
+            "feature": "Urine Leukocytes",
+            "value": 1.0,
+            "contribution": -0.0257
+          },
+          {
+            "feature": "Age",
+            "value": 36.0,
+            "contribution": -0.0108
+          },
+          {
+            "feature": "Gender",
+            "value": 0.0,
+            "contribution": 0.0001
+          }
+        ],
+        "lime": [
+          {
+            "feature": "Urine Nitrites > 0.00",
+            "weight": 0.8327
+          },
+          {
+            "feature": "Urine Leukocytes > 0.00",
+            "weight": -0.0468
+          },
+          {
+            "feature": "Urine Pus Cells > 5.00",
+            "weight": -0.0351
+          },
+          {
+            "feature": "32.90 < Age <= 45.10",
+            "weight": -0.005
+          },
+          {
+            "feature": "Gender <= 0.00",
+            "weight": -0.0021
+          }
+        ]
+      },
+      {
+        "id": "kidney",
+        "name": "Possible Kidney Involvement",
+        "severity": "info",
+        "probability": 0.973,
+        "explanation": "Urinalysis shows blood positive (hematuria). This can be a sign of kidney irritation, infection, or, if persistent, kidney disease — especially in combination with diabetes or hypertension.",
+        "recommendations": [
+          "Consult a physician for further kidney function tests (serum creatinine, eGFR).",
+          "Keep blood sugar and blood pressure well controlled, as both affect kidney health.",
+          "Stay well hydrated unless advised otherwise by a doctor."
+        ],
+        "shap": [
+          {
+            "feature": "Urine Blood",
+            "value": 1.0,
+            "contribution": 0.4918
+          },
+          {
+            "feature": "Urine Protein",
+            "value": 0.0,
+            "contribution": 0.1354
+          },
+          {
+            "feature": "Age",
+            "value": 36.0,
+            "contribution": 0.0111
+          },
+          {
+            "feature": "Diabetes Indicator",
+            "value": 0.0,
+            "contribution": 0.0014
+          },
+          {
+            "feature": "Hypertension Indicator",
+            "value": 0.0,
+            "contribution": -0.0
+          }
+        ],
+        "lime": [
+          {
+            "feature": "Urine Blood > 0.00",
+            "weight": 0.7343
+          },
+          {
+            "feature": "Urine Protein <= 0.00",
+            "weight": 0.0775
+          },
+          {
+            "feature": "33.10 < Age <= 44.90",
+            "weight": 0.0252
+          },
+          {
+            "feature": "Diabetes Indicator <= 0.00",
+            "weight": 0.013
+          },
+          {
+            "feature": "Hypertension Indicator <= 0.00",
+            "weight": 0.0034
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1785289114774-more-divyakrishnan",
+    "date": "2026-07-29T01:38:34.000Z",
+    "recordedBy": "admin",
+    "patient": {
+      "name": "Divya Krishnan",
+      "gender": "female",
+      "age": 41,
+      "height": 160,
+      "weight": 66,
+      "systolic": 118,
+      "diastolic": 76,
+      "fastingGlucose": 89,
+      "hba1c": 5.2,
+      "hemoglobin": 12.6,
+      "tsh": 9.8,
+      "totalCholesterol": 182,
+      "hdl": 51,
+      "ldl": 104,
+      "triglycerides": 120,
+      "sgot": 21,
+      "sgpt": 23,
+      "bilirubin": 0.6,
+      "urineGlucose": "negative",
+      "urineProtein": "negative",
+      "urineBlood": "negative",
+      "urineLeukocytes": "negative",
+      "urineNitrites": "negative",
+      "urinePusCells": 2
+    },
+    "findings": [
+      {
+        "id": "hypothyroid",
+        "name": "Hypothyroidism (likely)",
+        "severity": "moderate",
+        "probability": 0.8287,
+        "explanation": "TSH is 9.8 mIU/L, above the normal range (0.4–4.0 mIU/L), suggesting an underactive thyroid.",
+        "recommendations": [
+          "Consult a physician/endocrinologist for confirmatory tests (free T4) and treatment.",
+          "Report symptoms like fatigue, weight gain, or cold intolerance to your doctor."
+        ],
+        "shap": [
+          {
+            "feature": "TSH",
+            "value": 9.8,
+            "contribution": 0.5598
+          },
+          {
+            "feature": "Age",
+            "value": 41.0,
+            "contribution": 0.0128
+          },
+          {
+            "feature": "Gender",
+            "value": 1.0,
+            "contribution": 0.006
+          }
+        ],
+        "lime": [
+          {
+            "feature": "TSH > 2.94",
+            "weight": 0.4984
+          },
+          {
+            "feature": "0.00 < Gender <= 1.00",
+            "weight": -0.0188
+          },
+          {
+            "feature": "32.58 < Age <= 44.60",
+            "weight": -0.0149
+          }
+        ]
+      },
+      {
+        "id": "overweight",
+        "name": "Overweight",
+        "severity": "info",
+        "probability": 0.7275,
+        "explanation": "BMI is 25.8 kg/m² (25–29.9), which is above the healthy range.",
+        "recommendations": [
+          "Increase physical activity.",
+          "Moderate portion sizes and reduce processed food intake."
+        ],
+        "shap": [
+          {
+            "feature": "Weight",
+            "value": 66.0,
+            "contribution": 0.3342
+          },
+          {
+            "feature": "Height",
+            "value": 160.0,
+            "contribution": 0.1279
+          },
+          {
+            "feature": "Gender",
+            "value": 1.0,
+            "contribution": 0.0136
+          },
+          {
+            "feature": "Age",
+            "value": 41.0,
+            "contribution": 0.0019
+          }
+        ],
+        "lime": [
+          {
+            "feature": "63.20 < Weight <= 71.90",
+            "weight": 0.3018
+          },
+          {
+            "feature": "0.00 < Gender <= 1.00",
+            "weight": 0.0109
+          },
+          {
+            "feature": "159.10 < Height <= 163.80",
+            "weight": -0.0082
+          },
+          {
+            "feature": "33.18 < Age <= 44.40",
+            "weight": 0.0007
+          }
         ]
       }
     ]
@@ -253,6 +2148,481 @@
           "Increase fiber intake (fruits, vegetables, whole grains).",
           "Exercise regularly to raise HDL and lower triglycerides.",
           "Consult a physician regarding statin therapy if levels remain high."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1784857114774-more-kavitareddy",
+    "date": "2026-07-24T01:38:34.000Z",
+    "recordedBy": "lahari",
+    "patient": {
+      "name": "Kavita Reddy",
+      "gender": "female",
+      "age": 33,
+      "height": 158,
+      "weight": 52,
+      "systolic": 108,
+      "diastolic": 68,
+      "fastingGlucose": 90,
+      "hba1c": 5.1,
+      "hemoglobin": 7.8,
+      "tsh": 2.0,
+      "totalCholesterol": 168,
+      "hdl": 55,
+      "ldl": 92,
+      "triglycerides": 105,
+      "sgot": 20,
+      "sgpt": 21,
+      "bilirubin": 0.5,
+      "urineGlucose": "negative",
+      "urineProtein": "negative",
+      "urineBlood": "negative",
+      "urineLeukocytes": "negative",
+      "urineNitrites": "negative",
+      "urinePusCells": 3
+    },
+    "findings": [
+      {
+        "id": "anemia",
+        "name": "Severe Anemia",
+        "severity": "high",
+        "probability": 0.9997,
+        "explanation": "Hemoglobin is 7.8 g/dL, below the normal threshold of 12 g/dL for women.",
+        "recommendations": [
+          "Increase iron-rich foods (leafy greens, legumes, red meat, fortified cereals).",
+          "Pair iron-rich foods with vitamin C to improve absorption.",
+          "Seek prompt medical evaluation — severe anemia may need urgent treatment."
+        ],
+        "shap": [
+          {
+            "feature": "Hemoglobin",
+            "value": 7.8,
+            "contribution": 0.6668
+          },
+          {
+            "feature": "Age",
+            "value": 33.0,
+            "contribution": -0.0052
+          },
+          {
+            "feature": "Gender",
+            "value": 1.0,
+            "contribution": 0.0049
+          }
+        ],
+        "lime": [
+          {
+            "feature": "Hemoglobin <= 12.00",
+            "weight": 0.0369
+          },
+          {
+            "feature": "Age <= 33.40",
+            "weight": -0.0156
+          },
+          {
+            "feature": "0.00 < Gender <= 1.00",
+            "weight": 0.005
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1783129114774-more-rahulverma",
+    "date": "2026-07-04T01:38:34.000Z",
+    "recordedBy": "admin",
+    "patient": {
+      "name": "Rahul Verma",
+      "gender": "male",
+      "age": 47,
+      "height": 171,
+      "weight": 79,
+      "systolic": 128,
+      "diastolic": 82,
+      "fastingGlucose": 108,
+      "hba1c": 6.0,
+      "hemoglobin": 14.2,
+      "tsh": 2.1,
+      "totalCholesterol": 195,
+      "hdl": 46,
+      "ldl": 118,
+      "triglycerides": 145,
+      "sgot": 24,
+      "sgpt": 26,
+      "bilirubin": 0.7,
+      "urineGlucose": "negative",
+      "urineProtein": "negative",
+      "urineBlood": "negative",
+      "urineLeukocytes": "negative",
+      "urineNitrites": "negative",
+      "urinePusCells": 2
+    },
+    "findings": [
+      {
+        "id": "diabetes",
+        "name": "Prediabetes (borderline blood sugar)",
+        "severity": "moderate",
+        "probability": 0.8243,
+        "explanation": "Based on fasting glucose 108.0 mg/dL (100–125 mg/dL) and HbA1c 6.0% (5.7–6.4%), your blood sugar levels are above normal, in the prediabetic range.",
+        "recommendations": [
+          "Adopt a low-sugar, high-fiber diet and increase physical activity.",
+          "Recheck fasting glucose / HbA1c in 3–6 months.",
+          "Maintain a healthy body weight to reduce diabetes risk."
+        ],
+        "shap": [
+          {
+            "feature": "HbA1c",
+            "value": 6.0,
+            "contribution": 0.5623
+          },
+          {
+            "feature": "Fasting Glucose",
+            "value": 108.0,
+            "contribution": -0.0522
+          },
+          {
+            "feature": "BMI",
+            "value": 27.0,
+            "contribution": -0.0283
+          },
+          {
+            "feature": "Age",
+            "value": 47.0,
+            "contribution": 0.0074
+          },
+          {
+            "feature": "Gender",
+            "value": 0.0,
+            "contribution": 0.0018
+          }
+        ],
+        "lime": [
+          {
+            "feature": "HbA1c <= 6.30",
+            "weight": 0.5928
+          },
+          {
+            "feature": "Fasting Glucose > 101.00",
+            "weight": -0.0664
+          },
+          {
+            "feature": "Gender <= 0.00",
+            "weight": -0.0073
+          },
+          {
+            "feature": "BMI > 25.00",
+            "weight": 0.0062
+          },
+          {
+            "feature": "46.00 < Age <= 58.12",
+            "weight": -0.0035
+          }
+        ]
+      },
+      {
+        "id": "hypertension",
+        "name": "Hypertension (Stage 1)",
+        "severity": "moderate",
+        "probability": 0.9542,
+        "explanation": "Blood pressure reading of 128.0/82.0 mmHg is above the normal range (<120/80 mmHg).",
+        "recommendations": [
+          "Reduce salt/sodium intake and limit processed foods.",
+          "Monitor blood pressure regularly at home.",
+          "Maintain a healthy weight and exercise regularly.",
+          "Limit alcohol and avoid smoking.",
+          "Recheck BP periodically and consult a doctor if it stays elevated."
+        ],
+        "shap": [
+          {
+            "feature": "Diastolic BP",
+            "value": 82.0,
+            "contribution": 0.5939
+          },
+          {
+            "feature": "Systolic BP",
+            "value": 128.0,
+            "contribution": 0.1105
+          },
+          {
+            "feature": "BMI",
+            "value": 27.0,
+            "contribution": -0.001
+          },
+          {
+            "feature": "Age",
+            "value": 47.0,
+            "contribution": 0.0008
+          }
+        ],
+        "lime": [
+          {
+            "feature": "78.00 < Diastolic BP <= 84.00",
+            "weight": 0.5535
+          },
+          {
+            "feature": "123.00 < Systolic BP <= 132.00",
+            "weight": 0.0977
+          },
+          {
+            "feature": "44.60 < Age <= 57.12",
+            "weight": 0.0127
+          },
+          {
+            "feature": "BMI > 24.60",
+            "weight": 0.0011
+          }
+        ]
+      },
+      {
+        "id": "overweight",
+        "name": "Overweight",
+        "severity": "info",
+        "probability": 0.8335,
+        "explanation": "BMI is 27.0 kg/m² (25–29.9), which is above the healthy range.",
+        "recommendations": [
+          "Increase physical activity.",
+          "Moderate portion sizes and reduce processed food intake."
+        ],
+        "shap": [
+          {
+            "feature": "Weight",
+            "value": 79.0,
+            "contribution": 0.4608
+          },
+          {
+            "feature": "Height",
+            "value": 171.0,
+            "contribution": 0.0974
+          },
+          {
+            "feature": "Gender",
+            "value": 0.0,
+            "contribution": 0.0284
+          },
+          {
+            "feature": "Age",
+            "value": 47.0,
+            "contribution": -0.0031
+          }
+        ],
+        "lime": [
+          {
+            "feature": "Height > 168.93",
+            "weight": -0.0422
+          },
+          {
+            "feature": "44.40 < Age <= 57.30",
+            "weight": 0.0074
+          },
+          {
+            "feature": "Gender <= 0.00",
+            "weight": -0.0065
+          },
+          {
+            "feature": "Weight > 71.90",
+            "weight": -0.0053
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1781401114774-more-sanjaygupta",
+    "date": "2026-06-14T01:38:34.000Z",
+    "recordedBy": "lahari",
+    "patient": {
+      "name": "Sanjay Gupta",
+      "gender": "male",
+      "age": 55,
+      "height": 174,
+      "weight": 88,
+      "systolic": 156,
+      "diastolic": 99,
+      "fastingGlucose": 96,
+      "hba1c": 5.6,
+      "hemoglobin": 14.8,
+      "tsh": 1.8,
+      "totalCholesterol": 205,
+      "hdl": 42,
+      "ldl": 128,
+      "triglycerides": 160,
+      "sgot": 28,
+      "sgpt": 25,
+      "bilirubin": 0.9,
+      "urineGlucose": "negative",
+      "urineProtein": "negative",
+      "urineBlood": "negative",
+      "urineLeukocytes": "negative",
+      "urineNitrites": "negative",
+      "urinePusCells": 2
+    },
+    "findings": [
+      {
+        "id": "hypertension",
+        "name": "Hypertension (Stage 2)",
+        "severity": "high",
+        "probability": 0.9954,
+        "explanation": "Blood pressure reading of 156.0/99.0 mmHg is above the normal range (<120/80 mmHg).",
+        "recommendations": [
+          "Reduce salt/sodium intake and limit processed foods.",
+          "Monitor blood pressure regularly at home.",
+          "Maintain a healthy weight and exercise regularly.",
+          "Limit alcohol and avoid smoking.",
+          "Consult a physician promptly — Stage 2 hypertension may need medication."
+        ],
+        "shap": [
+          {
+            "feature": "Systolic BP",
+            "value": 156.0,
+            "contribution": 0.3727
+          },
+          {
+            "feature": "Diastolic BP",
+            "value": 99.0,
+            "contribution": 0.3665
+          },
+          {
+            "feature": "BMI",
+            "value": 29.1,
+            "contribution": 0.0032
+          },
+          {
+            "feature": "Age",
+            "value": 55.0,
+            "contribution": 0.0029
+          }
+        ],
+        "lime": [
+          {
+            "feature": "Systolic BP > 132.00",
+            "weight": 0.5979
+          },
+          {
+            "feature": "Diastolic BP > 84.00",
+            "weight": 0.5555
+          },
+          {
+            "feature": "44.60 < Age <= 57.12",
+            "weight": -0.0222
+          },
+          {
+            "feature": "BMI > 24.60",
+            "weight": 0.0118
+          }
+        ]
+      },
+      {
+        "id": "overweight",
+        "name": "Overweight",
+        "severity": "info",
+        "probability": 0.758,
+        "explanation": "BMI is 29.1 kg/m² (25–29.9), which is above the healthy range.",
+        "recommendations": [
+          "Increase physical activity.",
+          "Moderate portion sizes and reduce processed food intake."
+        ],
+        "shap": [
+          {
+            "feature": "Weight",
+            "value": 88.0,
+            "contribution": 0.2712
+          },
+          {
+            "feature": "Height",
+            "value": 174.0,
+            "contribution": 0.224
+          },
+          {
+            "feature": "Gender",
+            "value": 0.0,
+            "contribution": 0.0095
+          },
+          {
+            "feature": "Age",
+            "value": 55.0,
+            "contribution": 0.0034
+          }
+        ],
+        "lime": [
+          {
+            "feature": "Height > 168.93",
+            "weight": -0.0573
+          },
+          {
+            "feature": "Gender <= 0.00",
+            "weight": -0.0175
+          },
+          {
+            "feature": "44.40 < Age <= 57.30",
+            "weight": 0.0065
+          },
+          {
+            "feature": "Weight > 71.90",
+            "weight": -0.0042
+          }
+        ]
+      },
+      {
+        "id": "dyslipidemia",
+        "name": "Dyslipidemia (abnormal cholesterol/lipid profile)",
+        "severity": "info",
+        "probability": 0.8826,
+        "explanation": "Lipid panel shows: total cholesterol 205.0 mg/dL (borderline, 200–239); triglycerides 160.0 mg/dL (borderline, 150–199). This pattern is associated with increased cardiovascular risk.",
+        "recommendations": [
+          "Reduce saturated fat, trans fat, and fried food intake.",
+          "Increase fiber intake (fruits, vegetables, whole grains).",
+          "Exercise regularly to raise HDL and lower triglycerides.",
+          "Consult a physician regarding statin therapy if levels remain high."
+        ],
+        "shap": [
+          {
+            "feature": "Total Cholesterol",
+            "value": 205.0,
+            "contribution": 0.2942
+          },
+          {
+            "feature": "Triglycerides",
+            "value": 160.0,
+            "contribution": 0.2506
+          },
+          {
+            "feature": "LDL",
+            "value": 128.0,
+            "contribution": 0.0188
+          },
+          {
+            "feature": "Gender",
+            "value": 0.0,
+            "contribution": -0.0111
+          },
+          {
+            "feature": "HDL",
+            "value": 42.0,
+            "contribution": -0.0027
+          }
+        ],
+        "lime": [
+          {
+            "feature": "193.00 < Total Cholesterol <= 215.00",
+            "weight": 0.2865
+          },
+          {
+            "feature": "138.00 < Triglycerides <= 175.00",
+            "weight": 0.271
+          },
+          {
+            "feature": "HDL <= 44.00",
+            "weight": 0.1668
+          },
+          {
+            "feature": "Gender <= 0.00",
+            "weight": -0.0252
+          },
+          {
+            "feature": "45.20 < Age <= 56.90",
+            "weight": 0.0106
+          }
         ]
       }
     ]

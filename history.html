@@ -9,7 +9,7 @@
   // Guard this page before it paints: bounce straight to login if not signed in.
   (function () {
     try {
-      if (!localStorage.getItem('healthscan_session')) {
+      if (!sessionStorage.getItem('healthscan_session')) {
         window.location.replace('login.html');
       }
     } catch (e) {
@@ -20,57 +20,70 @@
 </head>
 <body>
 
-<header class="site-header">
-  <div class="container header-inner">
-    <div class="header-top">
-      <div class="brand">
-        <span class="brand-icon" aria-hidden="true">🩺</span>
-        <span class="brand-name">HealthScan</span>
+<div class="app-shell">
+  <aside class="app-sidebar">
+    <div class="sidebar-brand">HealthScan</div>
+    <nav class="sidebar-nav" aria-label="Main">
+      <a href="index.html" class="sidebar-link">New Assessment</a>
+      <a href="dashboard.html" class="sidebar-link">Dashboard</a>
+      <a href="patients.html" class="sidebar-link">Patient Management</a>
+      <a href="history.html" class="sidebar-link" aria-current="page">History</a>
+      <div class="sidebar-divider"></div>
+      <a href="model-performance.html" class="sidebar-link">Model Performance</a>
+    </nav>
+    <div class="sidebar-footer" id="user-bar"></div>
+  </aside>
+
+  <div class="app-main">
+
+    <section class="hero hero-compact">
+      <div class="container hero-inner">
+        <h1 class="hero-title">Prediction History</h1>
+        <p class="hero-subtitle">Past patient assessments recorded on this device, including their SHAP/LIME explanations.</p>
       </div>
-      <nav class="user-bar" id="user-bar"></nav>
-    </div>
-    <p class="tagline">Past patient assessments recorded on this device</p>
+    </section>
+
+    <main class="container">
+
+      <div class="history-toolbar">
+        <h2 class="history-title">Past Assessments</h2>
+        <div class="actions results-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="reload-demo-data">Reload Data</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="sync-history-json">Sync to history.json</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="clear-history">Clear All History</button>
+        </div>
+      </div>
+      <p class="hint">"Reload Data" re-syncs <em>from</em> the bundled <code>history.json</code> file — useful if
+        it's been updated since this browser first loaded the app. "Sync to history.json" goes the other way:
+        it writes everything currently shown here <em>into</em> that file (requires the backend to be running).
+        Both replace the target entirely.</p>
+
+      <p id="history-empty" class="hint hidden">
+        No past assessments yet. Records will appear here after you analyze results on the
+        <a href="index.html">assessment page</a>.
+      </p>
+
+      <div id="history-list" class="history-list"></div>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>HealthScan — a client-side screening tool. No data leaves your browser.</p>
+      </div>
+    </footer>
+
   </div>
-</header>
-
-<main class="container">
-
-  <div class="disclaimer" role="alert">
-    History is read from and written to a JSON file you connect below, directly on your device —
-    no server or database is involved. Reconnect the same file on another browser/device to see the
-    same records there too.
-  </div>
-
-  <div id="file-status"></div>
-
-  <div class="history-toolbar">
-    <h2 class="history-title">Prediction History</h2>
-    <button type="button" class="btn btn-ghost btn-sm" id="clear-history">Clear All History</button>
-  </div>
-
-  <p id="history-empty" class="hint hidden">
-    No past assessments yet. Records will appear here after you analyze results on the
-    <a href="index.html">assessment page</a>.
-  </p>
-
-  <div id="history-list" class="history-list"></div>
-
-</main>
-
-<footer class="site-footer">
-  <div class="container">
-    <p>HealthScan — a client-side screening tool. No data leaves your browser.</p>
-  </div>
-</footer>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="js/util.js"></script>
 <script src="js/auth.js"></script>
-<script src="js/filestore.js"></script>
-<script src="js/file-ui.js"></script>
 <script src="js/storage.js"></script>
 <script src="js/pdf.js"></script>
 <script src="js/rules.js"></script>
+<script src="js/explain.js"></script>
 <script src="js/history.js"></script>
 </body>
 </html>

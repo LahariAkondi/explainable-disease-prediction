@@ -1,12 +1,27 @@
 # HealthScan
 
-A simple, client-side health screening website. Users enter patient details and test
-results (blood glucose, blood pressure, lipid profile, liver panel, thyroid, urinalysis,
-etc.), and the site runs them through a rule-based engine to flag possible conditions
-with an explanation and recommendations. Results can be downloaded as a PDF.
+A health screening website. Users enter patient details and test results (blood glucose,
+blood pressure, lipid profile, liver panel, thyroid, urinalysis, etc.), and the site flags
+possible conditions with an explanation and recommendations. Results can be downloaded as
+a PDF.
 
-**This is an educational screening tool, not a medical diagnosis.** All logic runs in
-the browser — there is no backend or server.
+**This is an educational screening tool, not a medical diagnosis.**
+
+## Explainable ML predictions (SHAP / LIME)
+
+Predictions are served by a local Python backend (`backend/`) — one trained scikit-learn
+classifier per condition, with genuine **SHAP** and **LIME** feature-attribution
+explanations computed for each result. On the results page, every finding has a
+"Why this result? ▾" toggle showing SHAP and LIME bar charts of which inputs pushed that
+result up or down, plus a plain-English summary of the top contributor.
+
+The backend is trained on **synthetic, rule-derived data** (there's no real clinical
+dataset available) — see `backend/README.md` for the full explanation and its
+limitations before treating any output as more than a demo.
+
+If the backend isn't running, the frontend automatically falls back to the original
+client-side rule engine (`js/rules.js`) so the site still works — just without SHAP/LIME
+charts, shown via an on-page notice.
 
 ## Login
 
@@ -21,25 +36,23 @@ sight. Accounts (both admin):
 
 ## Prediction history
 
-Every submitted assessment can be saved to a **JSON file you choose on your own
-device**, using the browser's [File System Access API](https://developer.mozilla.org/en-US/docs/Web/API/File_System_API)
-— no server, no database. On the History page, connect an existing `history.json` (or
-create a new one), and from then on:
+Every submitted assessment (including its SHAP/LIME data) is saved automatically to the
+browser's **local storage** — no file to connect, no server, no database. The History
+page lists past records, each expandable with its findings (including their SHAP/LIME
+charts), a **Download PDF**, and a **Delete** action.
 
-- Every analyzed patient is appended to that file.
-- The History page reads directly from it and lists past records, each expandable with
-  a **Download PDF** and **Delete** action.
-- The same file can be reconnected from another browser/device to see the same records
-  there.
-
-**Browser support:** Chrome and Edge only — Firefox and Safari haven't implemented the
-File System Access API, so history won't be available there (the rest of the app still
-works).
+Records live only in the browser/device where they were created — clearing site data (or
+switching browsers) starts a fresh history. On first load, if local storage is empty, the
+app seeds itself once from the bundled `history.json` so the demo records aren't lost.
 
 ## Tech stack
 
-Plain HTML, CSS, and JavaScript. PDF generation uses [jsPDF](https://github.com/parallax/jsPDF)
-loaded from a CDN — no build step, no npm install required.
+- **Frontend:** plain HTML, CSS, and JavaScript, no build step. PDF generation uses
+  [jsPDF](https://github.com/parallax/jsPDF) and charts use [Chart.js](https://www.chartjs.org/),
+  both loaded from a CDN.
+- **Backend:** [FastAPI](https://fastapi.tiangolo.com/) + [scikit-learn](https://scikit-learn.org/)
+  + [shap](https://shap.readthedocs.io/) + [lime](https://github.com/marcotcr/lime). See
+  `backend/README.md`.
 
 ## Project structure
 
@@ -48,25 +61,50 @@ index.html        Assessment form + results page
 login.html         Sign-in page
 history.html        Past assessments page
 css/style.css        Styling
-js/rules.js          Disease-detection rule engine
-js/app.js            Form handling, rendering, PDF export
-js/auth.js           Hardcoded login + session (localStorage)
-js/filestore.js       File System Access API wrapper (connect/read/write JSON file)
-js/file-ui.js          "Connect a history file" status banner, shared by both pages
-js/storage.js           History read/write on top of filestore.js
-js/pdf.js                Shared PDF report generator
-js/util.js                 Small helpers (HTML escaping)
+js/rules.js          Disease-detection rule engine (also the offline fallback)
+js/explain.js         SHAP/LIME chart rendering (Chart.js)
+js/app.js               Form handling, backend API calls, rendering, PDF export
+js/history.js             History page logic
+js/auth.js                 Hardcoded login + session (localStorage)
+js/storage.js                 History read/write, backed by localStorage
+js/pdf.js                          Shared PDF report generator
+js/util.js                           Small helpers (HTML escaping)
+backend/                               FastAPI + ML backend — see backend/README.md
 ```
 
 ## Run locally
 
-Just open `index.html` in a browser, or serve the folder with any static server, e.g.:
+1. **Start the backend** (required for SHAP/LIME explanations — see `backend/README.md`
+   for full setup):
+   ```
+   cd backend
+   python -m venv .venv
+   .venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   python -m app.ml.train
+   uvicorn app.main:app --reload --port 8000
+   ```
+2. **Serve the frontend** from the repo root with any static server (needed for `fetch()`
+   calls — to the backend, and to seed history from the bundled `history.json` — which
+   browsers block from a `file://` URL):
+   ```
+   npx serve .
+   ```
+   or
+   ```
+   python -m http.server 5500
+   ```
+3. Open the printed local URL, sign in, and submit an assessment.
 
-```
-npx serve .
-```
+Without the backend running, the site still works via the offline rule-based fallback —
+you just won't see SHAP/LIME charts.
 
 ## Deploy to GitHub Pages
+
+GitHub Pages only serves static files, so the ML backend can't run there — deploying the
+frontend alone means it will always use the offline rule-based fallback with no
+SHAP/LIME charts, unless you also host `backend/` somewhere reachable and point
+`window.HEALTHSCAN_API_BASE` (see `js/app.js`) at it.
 
 1. Push this project to a GitHub repository.
 2. In the repo, go to **Settings → Pages**.
@@ -77,9 +115,12 @@ npx serve .
 
 ## Extending the rules
 
-All detection logic lives in `js/rules.js` as small, independent rule functions (one per
-condition). Each rule reads from the `patient` object and pushes a finding
-(`name`, `severity`, `explanation`, `recommendations`) when triggered, and is skipped
-automatically if its required inputs are missing. Add a new rule by following the same
-pattern and wiring any new input fields into `index.html` and `collectPatient()` in
-`js/app.js`.
+Client-side fallback logic lives in `js/rules.js`; the backend's `backend/app/rules.py`
+is a direct Python port used both as the offline-fallback source of truth and as the
+labeling function for training data (see `backend/README.md`). Each rule reads from the
+`patient` object and pushes a finding (`name`, `severity`, `explanation`,
+`recommendations`) when triggered, and is skipped automatically if its required inputs
+are missing. To add a new condition: add the rule to both `js/rules.js` and
+`backend/app/rules.py`, register it in `backend/app/conditions.py`, wire any new input
+fields into `index.html` and `collectPatient()` in `js/app.js`, then retrain with
+`python -m app.ml.train`.

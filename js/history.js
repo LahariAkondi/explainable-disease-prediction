@@ -6,6 +6,8 @@
   const listEl = document.getElementById('history-list');
   const emptyEl = document.getElementById('history-empty');
   const clearBtn = document.getElementById('clear-history');
+  const reloadDemoBtn = document.getElementById('reload-demo-data');
+  const syncBtn = document.getElementById('sync-history-json');
   const esc = HealthUtil.escapeHtml;
 
   const SEVERITY_LABEL = { high: 'High Concern', moderate: 'Moderate Concern', info: 'For Your Information', ok: 'Normal' };
@@ -28,7 +30,7 @@
   }
 
   function renderFindings(findings) {
-    return findings.map(f => `
+    return findings.map((f, i) => `
       <div class="finding severity-${f.severity}">
         <div class="finding-title">
           <span>${f.name}</span>
@@ -39,25 +41,17 @@
           <p><strong>Recommendations:</strong></p>
           <ul>${f.recommendations.map(r => `<li>${r}</li>`).join('')}</ul>
         ` : ''}
+        ${HealthExplain.findingHtml(f, i)}
       </div>
     `).join('');
   }
 
   async function render() {
-    let entries;
-    try {
-      entries = await HealthStorage.getAll();
-    } catch (err) {
-      listEl.innerHTML = '';
-      emptyEl.textContent = 'Connect a history file above to view your records.';
-      emptyEl.classList.remove('hidden');
-      clearBtn.disabled = true;
-      return;
-    }
+    const entries = await HealthStorage.getAll();
 
     if (!entries.length) {
       listEl.innerHTML = '';
-      emptyEl.textContent = 'No past assessments yet in this file. Records will appear here after you analyze results on the assessment page.';
+      emptyEl.textContent = 'No past assessments yet. Records will appear here after you analyze results on the assessment page.';
       emptyEl.classList.remove('hidden');
       clearBtn.disabled = true;
       return;
@@ -80,15 +74,21 @@
         <div class="history-meta">${dt.toLocaleString()}${e.recordedBy ? ' · recorded by ' + esc(e.recordedBy) : ''}</div>
         <div class="history-actions">
           <button type="button" class="btn btn-ghost btn-sm toggle-detail">View Details</button>
-          <button type="button" class="btn btn-primary btn-sm download-entry">⬇ Download PDF</button>
+          <button type="button" class="btn btn-primary btn-sm download-entry">Download PDF</button>
           <button type="button" class="btn btn-ghost btn-sm delete-entry">Delete</button>
         </div>
         <div class="history-detail hidden">
           <div class="patient-summary">${renderSummary(e.patient)}</div>
+          <div class="stat-tiles">${HealthUtil.statTilesHtml(e.findings)}</div>
           <div class="findings-list">${renderFindings(e.findings)}</div>
         </div>
       </div>`;
     }).join('');
+
+    listEl.querySelectorAll('.history-entry').forEach((card, i) => {
+      const findingsListEl = card.querySelector('.findings-list');
+      if (findingsListEl) HealthExplain.init(findingsListEl, entries[i].findings);
+    });
 
     listEl.querySelectorAll('.toggle-detail').forEach(btn => {
       btn.addEventListener('click', function () {
@@ -119,7 +119,7 @@
   }
 
   clearBtn.addEventListener('click', async function () {
-    const entries = await HealthStorage.getAll().catch(() => []);
+    const entries = await HealthStorage.getAll();
     if (!entries.length) return;
     if (confirm('Clear all prediction history? This cannot be undone.')) {
       await HealthStorage.clearAll();
@@ -127,6 +127,28 @@
     }
   });
 
-  HealthFileUI.render('file-status', { onChange: render });
+  reloadDemoBtn.addEventListener('click', async function () {
+    if (!confirm("Reload data from history.json? This replaces everything currently saved in this browser's local history.")) return;
+    const result = await HealthStorage.reseedFromFile();
+    if (!result.ok) {
+      alert("Couldn't reach history.json, so nothing was changed. Make sure you opened this page as " +
+        "http://127.0.0.1:5500/history.html (or similar) via a local server — browsers block file access " +
+        "when a page is opened directly from disk (a file:// URL).");
+      return;
+    }
+    render();
+  });
+
+  syncBtn.addEventListener('click', async function () {
+    const entries = await HealthStorage.getAll();
+    if (!confirm(`Sync ${entries.length} record(s) to history.json? This overwrites the file on disk with what's currently shown here (requires the backend to be running).`)) return;
+    const result = await HealthUtil.syncHistoryToFile(entries);
+    if (!result.ok) {
+      alert("Couldn't sync — make sure the explainable ML backend is running (see how_to_use.md).");
+      return;
+    }
+    alert(`Synced ${result.count} record(s) to history.json.`);
+  });
+
   render();
 })();
